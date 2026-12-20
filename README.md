@@ -17,9 +17,10 @@ A versão anterior da página ficou guardada em `index-anterior.html`, e as foto
    - `quantidadeMinima`, `quantidadeInicial`, `passo`
    - `precoBase`: preço de 1 bem casado já com a embalagem simples
    - `fotoCapa` e `legendaCapa`: a foto em arco da tela inicial
-   - `galeria`: as fotos que aparecem no topo, cada uma com a sua legenda e o seu grupo (o grupo vira um botão de filtro, como "Simples" ou "Elaborados")
+   - `galeria`: as fotos que aparecem no topo, cada uma com a sua legenda e o seu grupo (o grupo vira um botão de filtro, como "Simples" ou "Elaborados"). Se a foto mostra um adicional (terço, medalha, tag...), escreva o nome dele no fim da linha, por exemplo `["Mini terço"]`, e o preço aparece embaixo da foto, para a cliente não achar que o enfeite vem incluído
    - `embalagens`: nome, descrição, `acrescimo` por unidade, `materialFita` (o valor descontado quando a cliente traz a fita), `foto` (miniatura) e `fotos` (as que abrem em "Ver fotos")
-   - `adicionais`: nome, descrição, `preco` por unidade e `foto`
+   - `adicionais`: nome, descrição, `preco` por unidade, `foto` e (opcional) `fotos` para o botão "Ver fotos". Os preços da medalhinha e do canudo são estimativas pela média de mercado: confirme quando souber o custo real
+   - Na embalagem, `nota` mostra um aviso em destaque no cartão. Na Elaborada, ele avisa que os enfeites são cobrados à parte. Ponha em "Ver fotos" da Elaborada só fotos sem enfeite pago
    - `descontos`: faixas por quantidade (`aPartirDe` e `percentual`)
    - `textoFita`: o texto que explica a opção de trazer a fita
 

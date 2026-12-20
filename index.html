@@ -204,6 +204,11 @@
     display: block; margin-top: 10px; padding: 0 4px;
     font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.25; color: var(--carvao);
   }
+  .galeria-item .legenda-extra {
+    display: inline-block; margin: 6px 4px 0; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; line-height: 1.5; color: var(--carvao);
+    background: rgba(255, 255, 255, .7); border: 1px solid var(--taupe);
+  }
   .galeria-item:focus-visible { outline: none; }
   .galeria-item:focus-visible .moldura { outline: 2px solid var(--carvao); outline-offset: 3px; }
   .galeria-dica { font-size: 13px; color: var(--texto-suave); margin: 6px 0 0; }
@@ -272,6 +277,11 @@
   .opcao-nome { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.15; }
   .opcao-nome.menor { font-size: 21px; }
   .opcao-desc { display: block; margin: 4px 0 0; font-size: 14.5px; color: var(--texto-suave); line-height: 1.45; }
+  .emb-nota {
+    display: block; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px;
+    font-size: 13.5px; line-height: 1.4; color: var(--carvao);
+    background: rgba(197, 180, 216, .22); border-left: 3px solid var(--lavanda, #C5B4D8);
+  }
 
   /* Embalagens: cartão com foto grande */
   .emb-envolve { position: relative; margin-bottom: 18px; }
@@ -474,6 +484,10 @@
     box-shadow: 0 20px 60px rgba(0, 0, 0, .35); background: #3d3d3b;
   }
   .visor-legenda { margin: 14px 0 0; text-align: center; font-family: var(--serif); font-size: 21px; font-style: italic; }
+  .visor-extra {
+    margin: 8px 0 0; padding: 4px 12px; border-radius: 999px; font-size: 13px; letter-spacing: .02em;
+    background: rgba(247, 245, 242, .14); border: 1px solid rgba(247, 245, 242, .35); text-align: center;
+  }
   .visor-contagem { font-size: 13px; opacity: .75; margin-top: 2px; }
   .visor button {
     border: 0; cursor: pointer; color: var(--carvao); background: rgba(247, 245, 242, .95);
@@ -769,6 +783,7 @@
       <button type="button" class="anterior" data-visor="anterior" aria-label="Foto anterior">‹</button>
       <button type="button" class="proxima" data-visor="proxima" aria-label="Próxima foto">›</button>
       <p class="visor-legenda" id="visor-legenda"></p>
+      <p class="visor-extra" id="visor-extra" hidden></p>
       <p class="visor-contagem" id="visor-contagem"></p>
     </div>
   </dialog>
@@ -813,29 +828,32 @@ const CONFIG = {
   legendaCapa: "Bem-casados no suporte de porcelana, entre hortênsias",
 
   // ---------- GALERIA (fotos no topo da página) ----------
-  // Cada linha: [ "caminho da foto", "legenda", "grupo" ]
+  // Cada linha: [ "caminho da foto", "legenda", "grupo", [ adicionais que aparecem na foto ] ]
   // O grupo vira um botão de filtro acima das fotos (ex.: "Simples").
   // Fotos com o mesmo grupo aparecem juntas quando a cliente toca no filtro.
+  // A última parte (opcional) lista os adicionais que aparecem na foto. Use o nome
+  // EXATO de um item da lista ADICIONAIS: o preço aparece sozinho embaixo da foto.
+  // Um texto que não é nome de adicional aparece como está (ex.: "valor sob consulta").
   galeria: [
     ["img/fotos/elaborada-renda.jpg",         "Renda e pérola",               "Elaborados"],
     ["img/fotos/simples-cores.jpg",           "Crepom em várias cores",       "Simples"],
-    ["img/fotos/cartao-noivos.jpg",           "Cartão com os nomes dos noivos", "Com cartão"],
-    ["img/fotos/elaborada-pombinha.jpg",      "Laço sálvia e pombinha",       "Elaborados"],
+    ["img/fotos/cartao-noivos.jpg",           "Cartão com os nomes dos noivos", "Com cartão", ["Cartão colado"]],
+    ["img/fotos/elaborada-pombinha.jpg",      "Laço sálvia e pombinha",       "Elaborados", ["Pingente de pombinha"]],
     ["img/fotos/recheio.jpg",                 "Massa macia e doce de leite",  "Mesa e presente"],
-    ["img/fotos/elaborada-terco-rosa.jpg",    "Laço rosa e terço",            "Elaborados"],
+    ["img/fotos/elaborada-terco-rosa.jpg",    "Laço rosa e terço",            "Elaborados", ["Mini terço"]],
     ["img/fotos/simples-pessego.jpg",         "Crepom pêssego",               "Simples"],
-    ["img/fotos/elaborada-medalha.jpg",       "Laço branco e medalha",        "Elaborados"],
+    ["img/fotos/elaborada-medalha.jpg",       "Laço branco e medalha",        "Elaborados", ["Medalhinha personalizada"]],
     ["img/fotos/caixa-presente.jpg",          "Caixa presente",               "Mesa e presente"],
-    ["img/fotos/elaborada-lacre.jpg",         "Cinza com lacre de cera",      "Elaborados"],
-    ["img/fotos/cartao-tag.jpg",              "Tag personalizada no laço",    "Com cartão"],
-    ["img/fotos/elaborada-canudo.jpg",        "Canudo com mensagem",          "Elaborados"],
+    ["img/fotos/elaborada-lacre.jpg",         "Cinza com lacre de cera",      "Elaborados", ["Lacre de cera"]],
+    ["img/fotos/cartao-tag.jpg",              "Tag personalizada no laço",    "Com cartão", ["Tag personalizada"]],
+    ["img/fotos/elaborada-canudo.jpg",        "Laço chanel e canudo",         "Elaborados", ["Canudo com mensagem"]],
     ["img/fotos/simples-marfim.jpg",          "Crepom marfim",                "Simples"],
-    ["img/fotos/elaborada-pascoa.jpg",        "Páscoa, com cenourinha",       "Elaborados"],
+    ["img/fotos/elaborada-pascoa.jpg",        "Páscoa, com cenourinha",       "Elaborados", ["Cenourinha: valor sob consulta"]],
     ["img/fotos/mesa-porcelana.jpg",          "No suporte de porcelana",      "Mesa e presente"],
-    ["img/fotos/elaborada-listras.jpg",       "Listras, cordão e tag",        "Elaborados"],
-    ["img/fotos/cartao-variedade.jpg",        "Cartões e tags",               "Com cartão"],
-    ["img/fotos/elaborada-terco-dourado.jpg", "Branco e terço dourado",       "Elaborados"],
-    ["img/fotos/elaborada-formatura.jpg",     "Formatura",                    "Elaborados"],
+    ["img/fotos/elaborada-listras.jpg",       "Listras, cordão e tag",        "Elaborados", ["Tag personalizada"]],
+    ["img/fotos/cartao-variedade.jpg",        "Cartões e tags",               "Com cartão", ["Cartão colado", "Tag personalizada"]],
+    ["img/fotos/elaborada-terco-dourado.jpg", "Branco e terço dourado",       "Elaborados", ["Mini terço"]],
+    ["img/fotos/elaborada-formatura.jpg",     "Formatura",                    "Elaborados", ["Canudo com mensagem", "Tag personalizada"]],
   ],
 
   // ---------- EMBALAGENS ----------
@@ -866,19 +884,14 @@ const CONFIG = {
     {
       nome: "Elaborada",
       descricao: "Papel texturizado, fita de gorgurão, laço chanel e pérola de acabamento.",
+      // nota = aviso em destaque no cartão (opcional)
+      nota: "Terço, medalha, pombinha, lacre e canudo são adicionais: você escolhe no próximo passo.",
       acrescimo: 2.90,
       materialFita: 0.60,
       foto: "img/fotos/elaborada-renda-mini.jpg",
+      // Só fotos SEM enfeites pagos. Fotos com terço, medalha etc. ficam no adicional de cada um.
       fotos: [
         "img/fotos/elaborada-renda.jpg", "img/fotos/elaborada-renda-4.jpg",
-        "img/fotos/elaborada-pombinha.jpg", "img/fotos/elaborada-pombinha-4.jpg",
-        "img/fotos/elaborada-terco-rosa.jpg", "img/fotos/elaborada-terco-rosa-4.jpg",
-        "img/fotos/elaborada-medalha.jpg", "img/fotos/elaborada-medalha-4.jpg", "img/fotos/elaborada-medalha-marfim.jpg",
-        "img/fotos/elaborada-lacre.jpg", "img/fotos/elaborada-lacre-4.jpg",
-        "img/fotos/elaborada-canudo.jpg", "img/fotos/elaborada-canudo-4.jpg",
-        "img/fotos/elaborada-terco-dourado.jpg", "img/fotos/elaborada-terco-dourado-4.jpg",
-        "img/fotos/elaborada-pascoa.jpg", "img/fotos/elaborada-pascoa-4.jpg",
-        "img/fotos/elaborada-listras.jpg", "img/fotos/elaborada-formatura.jpg",
       ],
     },
   ],
@@ -896,13 +909,7 @@ const CONFIG = {
       preco: 0.50,
       materialFita: 0,
       foto: "img/fotos/cartao-noivos-mini.jpg",
-    },
-    {
-      nome: "Fita dupla",
-      descricao: "Duas fitas sobrepostas, em cores que combinam.",
-      preco: 0.80,
-      materialFita: 0.25,
-      foto: "img/fotos/laco-duplo-mini.jpg",
+      fotos: ["img/fotos/cartao-noivos.jpg", "img/fotos/cartao-variedade.jpg"],
     },
     {
       nome: "Tag personalizada",
@@ -910,6 +917,7 @@ const CONFIG = {
       preco: 0.70,
       materialFita: 0,
       foto: "img/fotos/cartao-tag-mini.jpg",
+      fotos: ["img/fotos/cartao-tag.jpg", "img/fotos/elaborada-listras.jpg", "img/fotos/cartao-variedade.jpg"],
     },
     {
       nome: "Caixinha individual",
@@ -944,6 +952,28 @@ const CONFIG = {
       materialFita: 0,
       foto: "img/fotos/elaborada-lacre-mini.jpg",
       fotos: ["img/fotos/elaborada-lacre.jpg", "img/fotos/elaborada-lacre-4.jpg"],
+    },
+    {
+      // ⚠ PREÇO ESTIMADO pela média de mercado (20/12/2026). Confirmar quando a Chris tiver o custo real.
+      nome: "Medalhinha personalizada",
+      descricao: "Medalha com moldura dourada e a inicial ou o brasão da família, presa ao laço.",
+      preco: 3.00,
+      materialFita: 0,
+      foto: "img/fotos/elaborada-medalha-mini.jpg",
+      fotos: [
+        "img/fotos/elaborada-medalha.jpg", "img/fotos/elaborada-medalha-4.jpg", "img/fotos/elaborada-medalha-marfim.jpg",
+      ],
+    },
+    {
+      // ⚠ PREÇO ESTIMADO pela média de mercado (20/12/2026). Confirmar quando a Chris tiver o custo real.
+      nome: "Canudo com mensagem",
+      descricao: "Rolinho de papel com a sua mensagem, preso com argolinha dourada. Lindo em formaturas.",
+      preco: 1.50,
+      materialFita: 0,
+      foto: "img/fotos/elaborada-canudo-mini.jpg",
+      fotos: [
+        "img/fotos/elaborada-canudo.jpg", "img/fotos/elaborada-canudo-4.jpg", "img/fotos/elaborada-formatura.jpg",
+      ],
     },
   ],
 
@@ -1006,7 +1036,15 @@ const CONFIG = {
   const faixasOrdenadas = (C.descontos || []).slice().sort((a, b) => a.aPartirDe - b.aPartirDe);
 
   // Conjuntos de fotos que o visualizador sabe abrir
-  const fotosGaleria = (C.galeria || []).map(([foto, legenda, grupo]) => ({ foto, legenda, grupo: grupo || '' }));
+  // Adicionais que aparecem numa foto: "Mini terço" vira "Mini terço + R$ 2,00/un".
+  // Um texto que não é nome de adicional aparece como está.
+  function textoExtra(nome) {
+    const a = C.adicionais.find(x => x.nome === nome);
+    return a ? `${nome} + ${brlTela(centavos(a.preco))}/un` : nome;
+  }
+  const fotosGaleria = (C.galeria || []).map(([foto, legenda, grupo, extras]) => ({
+    foto, legenda, grupo: grupo || '', extras: (extras || []).map(textoExtra),
+  }));
   const albuns = { galeria: fotosGaleria };
   C.embalagens.concat(C.adicionais).forEach(x => {
     albuns[x.id] = x.fotos.map(foto => ({ foto, legenda: x.nome }));
@@ -1075,6 +1113,7 @@ const CONFIG = {
                 <span class="emb-preco${acr ? '' : ' incluida'}">${acr ? '+ ' + brlTela(acr) + '/un' : 'Incluída'}</span>
               </span>
               <span class="opcao-desc">${esc(x.descricao)}</span>
+              ${x.nota ? `<span class="emb-nota">${esc(x.nota)}</span>` : ''}
             </span>
           </span>
         </label>
@@ -1097,6 +1136,7 @@ const CONFIG = {
         <button type="button" class="galeria-item" data-album="galeria" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">
           <span class="moldura"><img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy" width="1000" height="1000"></span>
           <span class="legenda">${esc(g.legenda)}</span>
+          ${g.extras.length ? `<span class="legenda-extra">${g.extras.map(esc).join('<br>')}</span>` : ''}
         </button>`).join('');
       $('#galeria').scrollLeft = 0;
     };
@@ -1250,6 +1290,9 @@ const CONFIG = {
     $('#visor-img').src = f.foto;
     $('#visor-img').alt = f.legenda || '';
     $('#visor-legenda').textContent = f.legenda || '';
+    const extra = $('#visor-extra');
+    extra.textContent = (f.extras || []).join(' · ');
+    extra.hidden = !extra.textContent;
     const n = visor.lista.length;
     $('#visor-contagem').textContent = n > 1 ? `${visor.i + 1} de ${n}` : '';
     document.querySelectorAll('.visor .anterior, .visor .proxima').forEach(b => { b.hidden = n < 2; });
