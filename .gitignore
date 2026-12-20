@@ -1,0 +1,6 @@
+# Só o site vai para o GitHub. Todo o resto fica só neste computador.
+/*
+!/.gitignore
+!/index.html
+!/README.md
+!/img/

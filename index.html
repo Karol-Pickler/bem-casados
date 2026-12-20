@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orçamento de Bem-Casados · Chris Bender</title>
+<!--
+  Textos que aparecem na "prévia" quando o link é colado no WhatsApp.
+  O WhatsApp lê só estas linhas (não lê o CONFIG lá embaixo), então
+  ajuste aqui também se mudar o nome do negócio.
+  A imagem da prévia (og:image) precisa do endereço COMPLETO do site,
+  ex.: https://seu-usuario.github.io/bem-casados/img/compartilhar.jpg
+-->
+<meta name="description" content="Monte o orçamento dos seus bem-casados e envie o pedido pelo WhatsApp.">
+<meta property="og:title" content="Chris Bender · Bem-casados desde 1994">
+<meta property="og:description" content="Escolha a quantidade, a embalagem e os detalhes, e envie o pedido pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://karol-pickler.github.io/bem-casados/img/compartilhar.jpg">
+<meta property="og:url" content="https://karol-pickler.github.io/bem-casados/">
+<meta name="theme-color" content="#F7F5F2">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Lato:wght@400;700&display=swap">
+<style>
+  /* ============================================================
+     IDENTIDADE VISUAL · Chris Bender Bem-Casados
+     Segue o Manual de Identidade Visual & Design System:
+     7 cores oficiais, caligrafia (Great Vibes), serifa clássica
+     em caixa alta espaçada (Cormorant Garamond) e sem serifa
+     neutra (Lato) para preços, datas e textos corridos.
+     ============================================================ */
+  :root {
+    /* paleta oficial */
+    --off-white: #F7F5F2;     /* fundo principal */
+    --carvao: #4A4A48;        /* nome, monograma, textos e WhatsApp */
+    --taupe: #8C8574;         /* subtítulos, aros e filetes */
+    --azul: #A9C7E4;          /* pétalas de hortênsia */
+    --lavanda: #C5B4D8;       /* pétalas de hortênsia */
+    --rosa: #F0C6CA;          /* pétalas e lavagem aquarelada */
+    --salvia: #9CB098;        /* folhagens, ícone do WhatsApp, fitas */
+
+    /* tons derivados (só para leitura e estados) */
+    --papel: #FFFFFF;
+    --linho: #EFEBE4;         /* off-white um tom abaixo, como o linho das fotos */
+    --texto-suave: #6E6A60;   /* taupe escurecido: contraste ≥ 4.5 */
+    --taupe-texto: #756E5F;   /* rótulos pequenos em caixa alta */
+    --linha: #E6E1D8;
+    --linha-forte: #D5CEC2;
+    --rosa-claro: #FBEFF0;
+    --lavanda-clara: #F3EFF8;
+    --azul-claro: #EEF4FA;
+    --salvia-escura: #5E7759;
+    --salvia-clara: #EBF0E9;
+    --ambar: #8F6B2A;
+    --ambar-claro: #F6EEDC;
+    --erro: #A14B4B;
+    --erro-claro: #F8E6E6;
+
+    --sombra: 0 10px 30px rgba(74, 74, 72, .07);
+    --sombra-foto: 0 14px 34px rgba(74, 74, 72, .12);
+    --raio: 18px;
+    --roteiro: "Great Vibes", "Pinyon Script", "Snell Roundhand", cursive;
+    --serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, "Noto Serif", serif;
+    --sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --foto: 76px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--off-white);
+    /* trama leve de linho */
+    background-image:
+      repeating-linear-gradient(0deg, rgba(140, 133, 116, .028) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(140, 133, 116, .022) 0 1px, transparent 1px 5px);
+    color: var(--carvao);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    padding-bottom: calc(var(--altura-rodape, 180px) + 16px);
+  }
+  body.modo-admin { padding-bottom: 40px; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; line-height: 1.15; }
+  button, input, textarea { font: inherit; color: inherit; }
+  img { max-width: 100%; }
+  .container { max-width: 640px; margin: 0 auto; padding: 0 18px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .numeros { font-variant-numeric: lining-nums tabular-nums; }
+
+  /* Rótulo em caixa alta, como "BEM-CASADOS • DESDE 1994" (espaçamento +200) */
+  .rotulo-marca {
+    font-family: var(--serif); font-weight: 600;
+    text-transform: uppercase; letter-spacing: .2em;
+    color: var(--taupe-texto); font-size: 14px; margin: 0;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Divisor com raminho: ──── ❦ ──── */
+  .ornamento {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: var(--taupe); margin: 18px auto;
+  }
+  .ornamento::before, .ornamento::after {
+    content: ""; height: 1px; width: 72px; background: currentColor; opacity: .55;
+  }
+  .ornamento svg { width: 18px; height: 11px; flex: none; }
+
+  .botao-primario {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    text-decoration: none;
+    background: var(--carvao); color: #fff;
+    padding: 17px 36px; border-radius: 999px;
+    font-weight: 700; letter-spacing: .06em; font-size: 15px;
+    box-shadow: 0 12px 28px rgba(74, 74, 72, .22);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .botao-primario:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(74, 74, 72, .26); }
+  .botao-primario:active { transform: translateY(1px); }
+  .botao-primario svg { width: 16px; height: 16px; }
+
+  /* ---------- Tela inicial ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 18px 20px 0;
+    text-align: center;
+  }
+  .hero-interno {
+    max-width: 1080px; margin: 0 auto;
+    display: grid; justify-items: center; gap: 0;
+  }
+  .hero-logo {
+    width: min(100%, 560px); height: auto; display: block;
+    /* esmaece as pontas dos arranjos laterais no fundo da página */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+  .hero .frase {
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: clamp(21px, 5.6vw, 27px); line-height: 1.3;
+    color: var(--carvao); max-width: 440px; margin: 2px auto 0;
+  }
+  .hero .ornamento { margin: 16px auto 20px; }
+  .hero-nota { font-size: 13.5px; color: var(--texto-suave); margin: 14px 0 0; }
+  .hero-foto {
+    margin: 36px auto 0; width: min(78vw, 360px);
+    position: relative;
+  }
+  .hero-foto img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: 999px 999px 0 0;
+  }
+  /* aro fino em volta do arco, como nos adesivos */
+  .hero-foto::after {
+    content: ""; position: absolute; inset: -9px -9px 0;
+    border: 1px solid var(--taupe); border-bottom: 0; opacity: .55;
+    border-radius: 999px 999px 0 0; pointer-events: none;
+  }
+  .hero-foto figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* ---------- Galeria ---------- */
+  .galeria-secao {
+    background: var(--linho);
+    border-top: 1px solid var(--linha-forte); border-bottom: 1px solid var(--linha-forte);
+    padding: 46px 0 34px; text-align: center;
+  }
+  .roteiro {
+    font-family: var(--roteiro); font-weight: 400; color: var(--carvao);
+    font-size: clamp(40px, 10.5vw, 54px); line-height: 1.1; margin: 4px 0 0;
+  }
+  .filtros {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    padding: 18px 18px 0; margin: 0 auto; max-width: 720px;
+  }
+  .filtro {
+    border: 1px solid var(--linha-forte); background: var(--off-white); color: var(--carvao);
+    border-radius: 999px; padding: 7px 16px; font-size: 14px; cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .filtro[aria-pressed="true"] { background: var(--carvao); border-color: var(--carvao); color: #fff; }
+  .filtro:focus-visible { outline: 2px solid var(--carvao); outline-offset: 2px; }
+  .galeria-trilho {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 22px 18px 10px; margin: 0 auto; max-width: 1120px;
+    scrollbar-width: thin; scrollbar-color: var(--linha-forte) transparent;
+  }
+  .galeria-item {
+    flex: none; width: 214px; padding: 0; border: 0; background: none; text-align: center;
+    cursor: zoom-in; scroll-snap-align: center; color: inherit;
+  }
+  .galeria-item .moldura {
+    display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+    background: var(--linha); box-shadow: var(--sombra-foto);
+  }
+  .galeria-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .galeria-item:hover img { transform: scale(1.03); }
+  .galeria-item .legenda {
+    display: block; margin-top: 10px; padding: 0 4px;
+    font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.25; color: var(--carvao);
+  }
+  .galeria-item:focus-visible { outline: none; }
+  .galeria-item:focus-visible .moldura { outline: 2px solid var(--carvao); outline-offset: 3px; }
+  .galeria-dica { font-size: 13px; color: var(--texto-suave); margin: 6px 0 0; }
+
+  /* ---------- Passos ---------- */
+  .passo { padding-top: 64px; scroll-margin-top: 12px; }
+  .passo-topo { text-align: center; margin-bottom: 24px; }
+  .passo-icone {
+    width: 86px; height: 86px; border-radius: 50%; display: block; margin: 0 auto 18px;
+    background: #fff; box-shadow: var(--sombra);
+    outline: 1px solid rgba(140, 133, 116, .55); outline-offset: 5px;
+  }
+  .passo-topo .rotulo-marca { font-size: 13px; }
+  .passo h2 { font-size: clamp(31px, 8vw, 38px); margin-top: 6px; color: var(--carvao); }
+  .passo-ajuda { color: var(--texto-suave); margin: 8px auto 0; font-size: 15px; max-width: 460px; }
+
+  /* Quantidade */
+  .contador {
+    display: flex; align-items: stretch; background: var(--papel);
+    border: 1px solid var(--linha-forte); border-radius: var(--raio); overflow: hidden;
+    box-shadow: var(--sombra);
+  }
+  .contador button {
+    flex: none; width: 68px; border: 0; background: transparent;
+    font-size: 30px; color: var(--taupe); cursor: pointer; font-family: var(--serif);
+  }
+  .contador button:hover { background: var(--off-white); }
+  .contador button:active { background: var(--rosa-claro); }
+  .contador input {
+    flex: 1; min-width: 0; border: 0; background: transparent; text-align: center;
+    font-family: var(--serif); font-weight: 500; font-size: 46px; padding: 6px 0;
+    font-variant-numeric: lining-nums;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .contador input::-webkit-outer-spin-button,
+  .contador input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .contador input:focus { outline: none; }
+  .contador:focus-within { border-color: var(--taupe); box-shadow: 0 0 0 3px rgba(197, 180, 216, .35), var(--sombra); }
+  .contador-rotulo { text-align: center; margin-top: 10px; }
+  .faixas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+  .faixa {
+    font-size: 13px; padding: 6px 12px; border-radius: 999px;
+    background: var(--papel); border: 1px solid var(--linha); color: var(--texto-suave);
+  }
+  .faixa.ativa { background: var(--salvia-clara); border-color: var(--salvia); color: var(--salvia-escura); font-weight: 700; }
+  .dica-desconto { font-size: 14px; color: var(--salvia-escura); margin: 12px 0 0; text-align: center; min-height: 1.5em; }
+
+  /* Marcador de seleção (radio redondo / checkbox quadrado) */
+  .opcao input, .emb input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .marca {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid var(--linha-forte); display: grid; place-items: center; background: #fff;
+    transition: all .2s;
+  }
+  .marca.quadrada { border-radius: 7px; }
+  .opcao input:checked + .opcao-caixa .marca,
+  .emb input:checked + .emb-caixa .marca { background: var(--carvao); border-color: var(--carvao); }
+  .marca::after { content: ""; opacity: 0; transition: opacity .2s; }
+  .opcao input:checked + .opcao-caixa .marca::after,
+  .emb input:checked + .emb-caixa .marca::after { opacity: 1; }
+  .marca.redonda::after { width: 9px; height: 9px; border-radius: 50%; background: #fff; }
+  .marca.quadrada::after {
+    width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  .opcao-nome { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.15; }
+  .opcao-nome.menor { font-size: 21px; }
+  .opcao-desc { display: block; margin: 4px 0 0; font-size: 14.5px; color: var(--texto-suave); line-height: 1.45; }
+
+  /* Embalagens: cartão com foto grande */
+  .emb-envolve { position: relative; margin-bottom: 18px; }
+  .emb { display: block; position: relative; cursor: pointer; }
+  .emb-caixa {
+    display: block; position: relative; overflow: hidden;
+    background: var(--papel); border: 1px solid var(--linha); border-radius: 22px;
+    box-shadow: var(--sombra);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .emb input:checked + .emb-caixa {
+    border-color: var(--taupe);
+    box-shadow: 0 0 0 3px rgba(240, 198, 202, .7), var(--sombra-foto);
+  }
+  .emb input:focus-visible + .emb-caixa { outline: 2px solid var(--carvao); outline-offset: 3px; }
+  .emb-foto { display: block; aspect-ratio: 4 / 3; background: var(--linha); overflow: hidden; }
+  .emb-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* sem foto: estampa de hortênsias com o ícone da marca no centro */
+  .emb-foto.sem-foto {
+    display: grid; place-items: center;
+    background: linear-gradient(rgba(247, 245, 242, .55), rgba(247, 245, 242, .55)), url("img/padrao.jpg") center / 260px repeat;
+  }
+  .emb-foto.sem-foto img {
+    width: 46%; height: auto; aspect-ratio: 1; border-radius: 50%;
+    box-shadow: 0 12px 30px rgba(140, 133, 116, .25); background: #fff;
+  }
+  .emb .marca { position: absolute; top: 14px; right: 14px; box-shadow: 0 2px 8px rgba(74, 74, 72, .15); }
+  .emb-corpo { display: block; padding: 16px 20px 20px; }
+  .tem-fotos .emb-corpo { padding-bottom: 66px; }
+  .emb-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .emb-preco {
+    flex: none; font-size: 14px; font-weight: 700; color: var(--carvao); white-space: nowrap;
+    background: var(--rosa-claro); border-radius: 999px; padding: 4px 12px;
+    font-variant-numeric: lining-nums;
+  }
+  .emb-preco.incluida { background: var(--salvia-clara); color: var(--salvia-escura); }
+  .ver-fotos {
+    position: absolute; bottom: 18px; left: 20px;
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid var(--linha-forte); background: var(--off-white); color: var(--carvao);
+    border-radius: 999px; padding: 7px 15px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .ver-fotos:hover { border-color: var(--taupe); }
+  .ver-fotos svg { width: 16px; height: 16px; }
+
+  /* Cartões em linha (adicionais, fita) */
+  .opcao-envolve { position: relative; margin-bottom: 12px; }
+  .opcao { display: block; position: relative; cursor: pointer; }
+  .opcao-caixa {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio);
+    padding: 12px 16px 12px 12px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .opcao-caixa.sem-foto { padding-left: 18px; }
+  .opcao-envolve.tem-fotos .opcao-caixa { padding-bottom: 52px; align-items: flex-start; }
+  .opcao-envolve .ver-fotos { bottom: 12px; left: calc(12px + var(--foto) + 14px); padding: 5px 13px; font-size: 13px; }
+  .opcao-envolve .sem-foto + .ver-fotos { left: 18px; }
+  .opcao input:checked + .opcao-caixa {
+    border-color: var(--taupe);
+    box-shadow: 0 0 0 3px rgba(240, 198, 202, .55), var(--sombra);
+  }
+  .opcao input:focus-visible + .opcao-caixa { outline: 2px solid var(--carvao); outline-offset: 3px; }
+  .opcao-texto { flex: 1; min-width: 0; }
+  .opcao-topo { display: block; }
+  .opcao-preco {
+    display: block; margin-top: 1px;
+    font-size: 13.5px; font-weight: 700; color: var(--taupe-texto); white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+  .foto {
+    flex: none; width: var(--foto); height: var(--foto); border-radius: 14px; overflow: hidden;
+    background: var(--linha);
+  }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .fita-texto {
+    position: relative;
+    background: var(--rosa-claro); border: 1px solid rgba(240, 198, 202, .8); border-radius: var(--raio);
+    padding: 20px 22px; font-size: 15.5px; color: var(--carvao); margin: 0 0 14px; line-height: 1.65;
+  }
+  .fita-texto::before {
+    content: "“"; font-family: var(--serif); font-size: 50px; line-height: 0;
+    vertical-align: -18px; color: var(--taupe); margin-right: 4px;
+  }
+  .fita-valor { display: block; font-size: 14px; color: var(--salvia-escura); font-weight: 700; margin-top: 2px; }
+
+  /* Formulário */
+  .campo-form { display: block; margin-bottom: 18px; }
+  .campo-form > span {
+    display: block; margin-bottom: 7px;
+    font-family: var(--serif); font-weight: 600; font-size: 13.5px;
+    text-transform: uppercase; letter-spacing: .16em; color: var(--taupe-texto);
+  }
+  .campo-form small { font-family: var(--sans); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--texto-suave); }
+  .campo-form input, .campo-form textarea {
+    width: 100%; background: var(--papel); border: 1px solid var(--linha-forte);
+    border-radius: 14px; padding: 13px 14px; font-size: 16px; min-height: 52px;
+  }
+  .campo-form textarea { min-height: 116px; resize: vertical; line-height: 1.45; }
+  .campo-form input:focus, .campo-form textarea:focus {
+    outline: none; border-color: var(--taupe); box-shadow: 0 0 0 3px rgba(197, 180, 216, .35);
+  }
+  .campo-form.invalido input { border-color: var(--erro); background: var(--erro-claro); }
+  .erro { color: var(--erro); font-size: 14px; margin: 8px 0 0; }
+
+  /* Resumo: no formato de uma tag da marca, com aro duplo e monograma */
+  .tag-resumo {
+    position: relative;
+    background: var(--papel); border-radius: 22px;
+    padding: 58px 22px 14px; margin-top: 46px;
+    box-shadow: inset 0 0 0 7px var(--papel), inset 0 0 0 8px var(--linha-forte), var(--sombra-foto);
+    font-variant-numeric: lining-nums;
+  }
+  .tag-selo {
+    position: absolute; top: -42px; left: 50%; transform: translateX(-50%);
+    width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--off-white);
+    box-shadow: 0 0 0 6px var(--off-white), 0 0 0 7px var(--linha-forte);
+  }
+  .tag-selo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.18); }
+  .resumo-linha { display: flex; justify-content: space-between; gap: 12px; padding: 10px 4px; font-size: 15px; border-bottom: 1px solid var(--linha); }
+  .resumo-linha:last-child { border-bottom: 0; }
+  .resumo-linha span:last-child { white-space: nowrap; }
+  .resumo-linha.sub { color: var(--texto-suave); }
+  .resumo-linha.desconto { color: var(--salvia-escura); }
+  .resumo-linha.forte { font-weight: 700; }
+  .resumo-linha.total {
+    font-family: var(--serif); font-size: 28px; font-weight: 600; padding: 16px 4px 12px;
+    border-top: 1px solid var(--taupe); border-bottom: 1px solid var(--taupe); margin-top: 6px;
+  }
+  .condicoes {
+    margin-top: 20px; background: var(--lavanda-clara); border: 1px solid rgba(197, 180, 216, .55);
+    border-radius: var(--raio); padding: 20px 22px 16px;
+  }
+  .condicoes h3 { font-size: 25px; margin-bottom: 6px; }
+  .condicoes ul { margin: 0; padding-left: 18px; }
+  .condicoes li { font-size: 15px; line-height: 1.55; margin: 6px 0; }
+  .condicoes li::marker { color: var(--taupe); }
+  .aviso-final { text-align: center; font-size: 13.5px; color: var(--texto-suave); margin: 16px 8px 0; font-style: italic; }
+
+  /* Assinatura no fim da página */
+  .assinatura { text-align: center; padding: 64px 0 12px; }
+  .assinatura img { width: 230px; height: auto; display: block; margin: 0 auto; }
+  .telefone {
+    display: inline-flex; align-items: center; gap: 9px; margin-top: 10px;
+    font-size: 20px; font-weight: 700; color: var(--carvao); text-decoration: none; letter-spacing: .03em;
+    font-variant-numeric: lining-nums;
+  }
+  .telefone svg { width: 23px; height: 23px; color: var(--salvia); }
+  .assinatura .rotulo-marca { font-size: 12px; margin-top: 8px; }
+
+  /* ---------- Rodapé fixo ---------- */
+  .rodape {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--linha);
+    box-shadow: 0 -10px 30px rgba(74, 74, 72, .08);
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+    transition: transform .35s ease;
+    border-top-left-radius: 22px; border-top-right-radius: 22px;
+  }
+  .rodape.escondido { transform: translateY(115%); }
+  .rodape-interno { max-width: 640px; margin: 0 auto; }
+  .rodape-valores { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; font-variant-numeric: lining-nums; }
+  .rotulo {
+    display: block; font-family: var(--serif); font-weight: 600; font-size: 12px;
+    text-transform: uppercase; letter-spacing: .14em; color: var(--taupe-texto);
+  }
+  .valor-un { font-size: 17px; font-weight: 700; white-space: nowrap; }
+  .valor-un s { font-weight: 400; font-size: 13px; color: var(--texto-suave); margin-right: 4px; }
+  .valor-total { font-family: var(--serif); font-size: 33px; font-weight: 600; line-height: 1; white-space: nowrap; }
+  .rodape-direita { text-align: right; }
+  .selo-desconto {
+    display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700;
+    color: var(--salvia-escura); background: var(--salvia-clara); padding: 3px 10px; border-radius: 999px;
+  }
+  .botao-whats {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; margin-top: 10px; padding: 15px 18px; border-radius: 999px;
+    background: var(--carvao); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px;
+    letter-spacing: .02em;
+    box-shadow: 0 6px 18px rgba(74, 74, 72, .22); border: 0; cursor: pointer;
+  }
+  .botao-whats:active { transform: translateY(1px); }
+  .botao-whats svg { width: 22px; height: 22px; flex: none; color: var(--salvia); }
+  .botao-whats.inativo { background: #A7A39B; box-shadow: none; }
+  .botao-whats.inativo svg { color: #fff; }
+  .aviso { text-align: center; font-size: 11.5px; color: var(--texto-suave); margin: 8px 0 0; }
+
+  /* ---------- Visualizador de fotos ---------- */
+  .visor {
+    border: 0; padding: 0; background: transparent; color: #fff;
+    width: 100%; max-width: 760px; max-height: 100%; overflow: visible;
+  }
+  .visor::backdrop { background: rgba(52, 52, 50, .9); }
+  .visor-corpo { position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px 12px 16px; }
+  .visor img {
+    max-width: 100%; max-height: 74vh; max-height: 74svh; border-radius: 14px; display: block;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35); background: #3d3d3b;
+  }
+  .visor-legenda { margin: 14px 0 0; text-align: center; font-family: var(--serif); font-size: 21px; font-style: italic; }
+  .visor-contagem { font-size: 13px; opacity: .75; margin-top: 2px; }
+  .visor button {
+    border: 0; cursor: pointer; color: var(--carvao); background: rgba(247, 245, 242, .95);
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 24px; line-height: 1;
+  }
+  .visor .fechar { position: absolute; top: 4px; right: 12px; }
+  .visor .anterior, .visor .proxima { position: absolute; top: calc(50% - 6px); }
+  .visor .anterior { left: 4px; }
+  .visor .proxima { right: 4px; }
+
+  /* ---------- Área de custos (só para a dona) ---------- */
+  .admin { padding-top: 24px; }
+  .admin a.voltar { color: var(--taupe-texto); text-decoration: none; font-size: 14px; }
+  .admin h1 { font-size: 38px; margin: 10px 0 6px; }
+  .admin h2 { font-size: 26px; margin-bottom: 4px; }
+  .admin-intro { color: var(--texto-suave); font-size: 15px; margin: 0 0 16px; }
+  .admin-card {
+    background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio);
+    padding: 18px 16px; margin-bottom: 16px; box-shadow: var(--sombra);
+  }
+  .admin-card > p.ajuda { color: var(--texto-suave); font-size: 14px; margin: 2px 0 14px; }
+  .admin-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .botao-sec {
+    border: 1px solid var(--linha-forte); background: var(--papel); border-radius: 999px;
+    padding: 9px 16px; font-size: 14px; cursor: pointer; color: var(--carvao);
+  }
+  .botao-sec.perigo { color: var(--erro); }
+  .botao-sec.perigo.confirmar { background: var(--erro); color: #fff; border-color: var(--erro); }
+  .botao-cheio { background: var(--carvao); color: #fff; border-color: var(--carvao); }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .grade .inteira { grid-column: 1 / -1; }
+  .grade > * { min-width: 0; }
+  .campo { display: block; }
+  .campo-rotulo { display: block; font-size: 12.5px; color: var(--texto-suave); margin-bottom: 4px; line-height: 1.3; }
+  .campo-entrada {
+    display: flex; align-items: center; background: #fff; border: 1px solid var(--linha-forte);
+    border-radius: 12px; padding: 0 10px; min-height: 44px;
+  }
+  .campo-entrada:focus-within { border-color: var(--taupe); box-shadow: 0 0 0 3px rgba(197, 180, 216, .35); }
+  .campo-entrada i { font-style: normal; font-size: 14px; color: var(--texto-suave); white-space: nowrap; }
+  .campo-entrada input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; padding: 10px 6px; font-size: 16px; }
+  .campo-entrada input:focus { outline: none; }
+  .ingrediente { border: 1px dashed var(--linha-forte); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .ingrediente-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; color: var(--texto-suave); }
+  .link-remover { background: none; border: 0; color: var(--erro); font-size: 13px; cursor: pointer; padding: 4px; }
+  .total-receita { background: var(--rosa-claro); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+  .total-receita b { font-size: 16px; }
+  .item-custo { border-top: 1px dashed var(--linha); padding-top: 12px; margin-top: 12px; }
+  .item-custo:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .item-custo h3 { font-size: 21px; margin-bottom: 8px; }
+  .resultado {
+    border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1px solid var(--linha); background: #fff;
+  }
+  .resultado-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .resultado-topo h3 { font-size: 22px; }
+  .etiqueta { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .etiqueta.bom { background: var(--salvia-clara); color: var(--salvia-escura); }
+  .etiqueta.atencao { background: var(--ambar-claro); color: var(--ambar); }
+  .etiqueta.ruim { background: var(--erro-claro); color: var(--erro); }
+  .resultado-numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; margin: 8px 0; }
+  .resultado-numeros div { background: var(--off-white); border-radius: 10px; padding: 8px 4px; }
+  .resultado-numeros small { display: block; font-size: 11.5px; color: var(--texto-suave); }
+  .resultado-numeros b { font-size: 15px; white-space: nowrap; }
+  .resultado p { margin: 4px 0 0; font-size: 13.5px; color: var(--texto-suave); }
+  .resultado p b { color: var(--carvao); }
+  .resultado details { margin-top: 6px; font-size: 13.5px; color: var(--texto-suave); }
+  .resultado summary { cursor: pointer; color: var(--taupe-texto); }
+  .resultado details ul { margin: 6px 0 0; padding-left: 18px; }
+  .admin-sub { font-family: var(--serif); font-size: 14px; text-transform: uppercase; letter-spacing: .16em; color: var(--taupe-texto); margin: 16px 0 8px; }
+  .comecar { text-align: center; }
+  .comecar .admin-acoes { justify-content: center; margin: 14px 0 0; }
+  .nota-admin { font-size: 13px; color: var(--texto-suave); margin: 8px 2px 0; }
+
+  @media (min-width: 560px) {
+    :root { --foto: 92px; }
+    .grade.quatro { grid-template-columns: repeat(4, 1fr); }
+    .galeria-item { width: 250px; }
+  }
+  /* Computador: tela inicial em duas colunas, texto à esquerda e foto em arco à direita */
+  @media (min-width: 900px) {
+    .hero { padding: 40px 32px 0; }
+    .hero-interno {
+      grid-template-columns: 1.1fr .9fr; align-items: end; gap: 48px;
+      justify-items: stretch;
+    }
+    .hero-texto { align-self: center; padding-bottom: 40px; }
+    .hero-logo { margin: 0 auto; }
+    .hero-foto { width: 100%; max-width: 400px; margin: 10px 0 0 auto; }
+    .hero-foto img { aspect-ratio: auto; height: min(520px, 76vh); }
+    .galeria-item { width: 270px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Raminho usado nos divisores (desenhado uma vez, reutilizado) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="raminho" viewBox="0 0 24 14">
+    <path fill="currentColor" d="M12 13.5C10.3 10 10.6 4.6 12 .8c1.4 3.8 1.7 9.2 0 12.7zM11.3 13.6C8 13 4.4 10.8 2.6 7.2c3.8-.2 7.1 2.4 8.7 6.4zM12.7 13.6c3.3-.6 6.9-2.8 8.7-6.4-3.8-.2-7.1 2.4-8.7 6.4z"/>
+  </symbol>
+  <symbol id="icone-whats" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.6l1.6-4.7a8.5 8.5 0 1 1 15.9-4.3z"/>
+    <path fill="currentColor" d="M9 7.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.2.7.2.1.4 0 .5-.1l.6-.8c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.5.4-1.3.6-2 .4-1-.3-2.2-.8-3.4-1.9-1.4-1.3-2.2-2.7-2.4-3.5-.3-.9 0-1.8.4-2.3z"/>
+  </symbol>
+  <symbol id="icone-fotos" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 0 1 4.5 6h2.6l1.5-2h6.8l1.5 2h2.6A1.5 1.5 0 0 1 21 7.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
+    <circle cx="12" cy="12.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="seta-baixo" viewBox="0 0 16 16">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/>
+  </symbol>
+</svg>
+
+<!-- =================== PÁGINA DO CLIENTE =================== -->
+<div id="pagina-cliente">
+  <header class="hero" id="inicio">
+    <h1 class="sr-only" id="nome-negocio"></h1>
+    <div class="hero-interno">
+      <div class="hero-texto">
+        <img class="hero-logo" src="img/logo-horizontal.jpg" width="1000" height="542"
+             alt="Chris Bender · Bem-casados · desde 1994" fetchpriority="high">
+        <p class="frase" id="frase"></p>
+        <div class="ornamento" aria-hidden="true"><svg><use href="#raminho"/></svg></div>
+        <a href="#passo-quantidade" class="botao-primario">Montar meu orçamento
+          <svg aria-hidden="true"><use href="#seta-baixo"/></svg></a>
+        <p class="hero-nota">Leva só alguns minutinhos</p>
+      </div>
+      <figure class="hero-foto">
+        <img id="hero-foto" src="img/fotos/mesa-porcelana.jpg" width="1000" height="1000" alt="">
+        <figcaption id="hero-legenda"></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Galeria de trabalhos -->
+  <section class="galeria-secao" id="galeria-secao" aria-labelledby="titulo-galeria">
+    <p class="rotulo-marca">Nossos trabalhos</p>
+    <h2 class="roteiro" id="titulo-galeria">Feitos à mão, um a um</h2>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos"></div>
+    <div class="galeria-trilho" id="galeria"></div>
+    <p class="galeria-dica">Arraste para o lado e toque numa foto para ampliar.</p>
+  </section>
+
+  <main class="container">
+    <!-- 1. Quantidade -->
+    <section class="passo" id="passo-quantidade">
+      <header class="passo-topo">
+        <img class="passo-icone" src="img/icone-sabores.jpg" width="200" height="200" alt="" loading="lazy">
+        <p class="rotulo-marca">Passo 1 de 6</p>
+        <h2>Quantos bem-casados?</h2>
+        <p class="passo-ajuda" id="texto-minimo"></p>
+      </header>
+      <div class="contador">
+        <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+        <input type="number" id="quantidade" inputmode="numeric" pattern="[0-9]*" aria-label="Quantidade de bem-casados">
+        <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <p class="contador-rotulo rotulo-marca">unidades</p>
+      <p class="erro" id="erro-quantidade" hidden></p>
+      <div class="faixas" id="faixas"></div>
+      <p class="dica-desconto" id="dica-desconto"></p>
+    </section>
+
+    <!-- 2. Embalagem -->
+    <section class="passo" id="passo-embalagem">
+      <header class="passo-topo">
+        <img class="passo-icone" src="img/icone-embalagens.jpg" width="200" height="200" alt="" loading="lazy">
+        <p class="rotulo-marca">Passo 2 de 6</p>
+        <h2>Escolha a embalagem</h2>
+        <p class="passo-ajuda">O valor de cada uma é o acréscimo por unidade.</p>
+      </header>
+      <div id="embalagens" role="radiogroup" aria-label="Embalagem"></div>
+    </section>
+
+    <!-- 3. Adicionais -->
+    <section class="passo" id="passo-adicionais">
+      <header class="passo-topo">
+        <img class="passo-icone" src="img/icone-clientes.jpg" width="200" height="200" alt="" loading="lazy">
+        <p class="rotulo-marca">Passo 3 de 6</p>
+        <h2>Detalhes especiais</h2>
+        <p class="passo-ajuda">Opcional. Marque quantos quiser.</p>
+      </header>
+      <div id="adicionais"></div>
+    </section>
+
+    <!-- 4. Fita própria -->
+    <section class="passo" id="passo-fita">
+      <header class="passo-topo">
+        <img class="passo-icone" src="img/icone-casamentos.jpg" width="200" height="200" alt="" loading="lazy">
+        <p class="rotulo-marca">Passo 4 de 6</p>
+        <h2>Quer usar a sua fita?</h2>
+      </header>
+      <p class="fita-texto" id="texto-fita"></p>
+      <div class="opcao-envolve">
+        <label class="opcao">
+          <input type="checkbox" id="fornecer-fita">
+          <span class="opcao-caixa sem-foto">
+            <span class="opcao-texto">
+              <span class="opcao-nome menor">Vou fornecer a fita</span>
+              <span class="fita-valor" id="valor-fita"></span>
+            </span>
+            <span class="marca quadrada"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 5. Dados -->
+    <section class="passo" id="passo-dados">
+      <header class="passo-topo">
+        <img class="passo-icone" src="img/icone-encomendas.jpg" width="200" height="200" alt="" loading="lazy">
+        <p class="rotulo-marca">Passo 5 de 6</p>
+        <h2>Sobre o seu evento</h2>
+        <p class="passo-ajuda">Assim já sabemos para quem é e quando será.</p>
+      </header>
+      <label class="campo-form" id="campo-nome">
+        <span>Seu nome</span>
+        <input type="text" id="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+        <p class="erro" hidden>Por favor, conte o seu nome.</p>
+      </label>
+      <label class="campo-form" id="campo-data">
+        <span>Data do evento</span>
+        <input type="date" id="data">
+        <p class="erro" hidden>Por favor, informe a data do evento.</p>
+      </label>
+      <label class="campo-form">
+        <span>Observações <small>(opcional)</small></span>
+        <textarea id="observacoes" placeholder="Cores, tema, nomes para o cartão, horário de retirada…"></textarea>
+      </label>
+    </section>
+
+    <!-- 6. Resumo -->
+    <section class="passo" id="passo-resumo">
+      <header class="passo-topo">
+        <img class="passo-icone" src="img/icone-orcamentos.jpg" width="200" height="200" alt="" loading="lazy">
+        <p class="rotulo-marca">Passo 6 de 6</p>
+        <h2>Seu orçamento</h2>
+        <p class="passo-ajuda">Confira tudo e envie pelo botão aqui embaixo.</p>
+      </header>
+      <div class="tag-resumo">
+        <span class="tag-selo"><img src="img/monograma.jpg" width="400" height="400" alt="" loading="lazy"></span>
+        <div id="resumo"></div>
+      </div>
+      <div class="condicoes" id="bloco-condicoes" hidden>
+        <h3>Como funciona</h3>
+        <ul id="condicoes"></ul>
+      </div>
+      <p class="aviso-final">Valor estimado, sujeito à confirmação da disponibilidade da data.</p>
+    </section>
+
+    <!-- Assinatura -->
+    <footer class="assinatura">
+      <div class="ornamento" aria-hidden="true"><svg><use href="#raminho"/></svg></div>
+      <img src="img/brasao.jpg" width="560" height="727" alt="Chris Bender · Bem-casados desde 1994" loading="lazy">
+      <a class="telefone" id="telefone" href="#" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#icone-whats"/></svg><span id="telefone-texto"></span>
+      </a>
+      <p class="rotulo-marca">Tradição artesanal desde 1994</p>
+    </footer>
+  </main>
+
+  <footer class="rodape" id="rodape">
+    <div class="rodape-interno">
+      <div class="rodape-valores">
+        <div>
+          <span class="rotulo">Por unidade</span>
+          <span class="valor-un"><s id="un-antigo" hidden></s><span id="un"></span></span>
+        </div>
+        <div class="rodape-direita">
+          <span class="rotulo" id="rotulo-total"></span>
+          <span class="valor-total" id="total"></span>
+        </div>
+      </div>
+      <span class="selo-desconto" id="selo-desconto" hidden></span>
+      <a class="botao-whats" id="enviar" href="#" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#icone-whats"/></svg>
+        Enviar pedido pelo WhatsApp
+      </a>
+      <p class="aviso">Valor estimado, sujeito à confirmação da disponibilidade da data.</p>
+    </div>
+  </footer>
+
+  <!-- Visualizador de fotos -->
+  <dialog class="visor" id="visor" aria-label="Fotos">
+    <div class="visor-corpo">
+      <button type="button" class="fechar" data-visor="fechar" aria-label="Fechar">×</button>
+      <img id="visor-img" alt="">
+      <button type="button" class="anterior" data-visor="anterior" aria-label="Foto anterior">‹</button>
+      <button type="button" class="proxima" data-visor="proxima" aria-label="Próxima foto">›</button>
+      <p class="visor-legenda" id="visor-legenda"></p>
+      <p class="visor-contagem" id="visor-contagem"></p>
+    </div>
+  </dialog>
+</div>
+
+<!-- =================== ÁREA DE CUSTOS (abre com #custos no fim do link) =================== -->
+<div id="pagina-admin" class="container admin" hidden></div>
+
+<script>
+/* ============================================================================
+   CONFIGURAÇÕES — EDITE AQUI
+   ----------------------------------------------------------------------------
+   Dicas para editar sem quebrar nada:
+   • Valores em reais usam PONTO no lugar da vírgula:  3.80  (e não 3,80)
+   • Textos ficam sempre entre aspas: "assim"
+   • Não apague as vírgulas no fim das linhas.
+   • Fotos ficam na pasta img/fotos. Escreva o caminho entre aspas: "img/fotos/nome.jpg"
+   • Depois de salvar, abra a página e confira se está tudo certo.
+   ============================================================================ */
+const CONFIG = {
+
+  // ---------- SEU NEGÓCIO ----------
+  nomeNegocio: "Chris Bender",
+  frase: "Feitos à mão, um a um, para adoçar o seu grande dia.",
+
+  // Número do WhatsApp que recebe os pedidos.
+  // Só números: 55 (Brasil) + DDD + número.  Ex.: (11) 98765-4321 → "5511987654321"
+  whatsapp: "5548999988898",
+
+  // ---------- QUANTIDADE ----------
+  quantidadeMinima: 35,    // pedido mínimo (1 receita rende 35)
+  quantidadeInicial: 35,   // quantidade que já aparece preenchida
+  passo: 5,                // quanto os botões − e + tiram/somam
+
+  // ---------- PREÇO BASE ----------
+  // Preço de 1 bem-casado JÁ COM a embalagem simples.
+  precoBase: 6.00,
+
+  // ---------- FOTO DA TELA INICIAL ----------
+  // A foto em arco ao lado do logo. Prefira uma foto quadrada ou em pé.
+  fotoCapa: "img/fotos/mesa-porcelana.jpg",
+  legendaCapa: "Bem-casados no suporte de porcelana, entre hortênsias",
+
+  // ---------- GALERIA (fotos no topo da página) ----------
+  // Cada linha: [ "caminho da foto", "legenda", "grupo" ]
+  // O grupo vira um botão de filtro acima das fotos (ex.: "Simples").
+  // Fotos com o mesmo grupo aparecem juntas quando a cliente toca no filtro.
+  galeria: [
+    ["img/fotos/elaborada-renda.jpg",         "Renda e pérola",               "Elaborados"],
+    ["img/fotos/simples-cores.jpg",           "Crepom em várias cores",       "Simples"],
+    ["img/fotos/cartao-noivos.jpg",           "Cartão com os nomes dos noivos", "Com cartão"],
+    ["img/fotos/elaborada-pombinha.jpg",      "Laço sálvia e pombinha",       "Elaborados"],
+    ["img/fotos/recheio.jpg",                 "Massa macia e doce de leite",  "Mesa e presente"],
+    ["img/fotos/elaborada-terco-rosa.jpg",    "Laço rosa e terço",            "Elaborados"],
+    ["img/fotos/simples-pessego.jpg",         "Crepom pêssego",               "Simples"],
+    ["img/fotos/elaborada-medalha.jpg",       "Laço branco e medalha",        "Elaborados"],
+    ["img/fotos/caixa-presente.jpg",          "Caixa presente",               "Mesa e presente"],
+    ["img/fotos/elaborada-lacre.jpg",         "Cinza com lacre de cera",      "Elaborados"],
+    ["img/fotos/cartao-tag.jpg",              "Tag personalizada no laço",    "Com cartão"],
+    ["img/fotos/elaborada-canudo.jpg",        "Canudo com mensagem",          "Elaborados"],
+    ["img/fotos/simples-marfim.jpg",          "Crepom marfim",                "Simples"],
+    ["img/fotos/elaborada-pascoa.jpg",        "Páscoa, com cenourinha",       "Elaborados"],
+    ["img/fotos/mesa-porcelana.jpg",          "No suporte de porcelana",      "Mesa e presente"],
+    ["img/fotos/elaborada-listras.jpg",       "Listras, cordão e tag",        "Elaborados"],
+    ["img/fotos/cartao-variedade.jpg",        "Cartões e tags",               "Com cartão"],
+    ["img/fotos/elaborada-terco-dourado.jpg", "Branco e terço dourado",       "Elaborados"],
+    ["img/fotos/elaborada-formatura.jpg",     "Formatura",                    "Elaborados"],
+  ],
+
+  // ---------- EMBALAGENS ----------
+  // acrescimo    = quanto soma ao preço base, por unidade (0 = já incluída)
+  // materialFita = custo SÓ DA FITA dessa embalagem, por unidade.
+  //                É o valor descontado quando a cliente traz a própria fita.
+  // foto         = foto do cartão (use a versão -mini, quadrada). "" = usa o desenho da marca.
+  // fotos        = fotos que abrem no botão "Ver fotos". Deixe [] para esconder o botão.
+  embalagens: [
+    {
+      nome: "Simples",
+      descricao: "Celofane por dentro, papel crepom por fora, fundo de papel manteiga e laço de fita de cetim.",
+      acrescimo: 0,
+      materialFita: 0.15,
+      foto: "img/fotos/simples-pessego-mini.jpg",
+      fotos: [
+        "img/fotos/simples-pessego.jpg", "img/fotos/simples-cores.jpg", "img/fotos/simples-marfim.jpg",
+      ],
+    },
+    {
+      nome: "Intermediária",
+      descricao: "Papel de seda duplo, fita de cetim larga e laço bem armado.",
+      acrescimo: 1.00,
+      materialFita: 0.30,
+      foto: "",
+      fotos: [],
+    },
+    {
+      nome: "Elaborada",
+      descricao: "Papel texturizado, fita de gorgurão, laço chanel e pérola de acabamento.",
+      acrescimo: 2.90,
+      materialFita: 0.60,
+      foto: "img/fotos/elaborada-renda-mini.jpg",
+      fotos: [
+        "img/fotos/elaborada-renda.jpg", "img/fotos/elaborada-renda-4.jpg",
+        "img/fotos/elaborada-pombinha.jpg", "img/fotos/elaborada-pombinha-4.jpg",
+        "img/fotos/elaborada-terco-rosa.jpg", "img/fotos/elaborada-terco-rosa-4.jpg",
+        "img/fotos/elaborada-medalha.jpg", "img/fotos/elaborada-medalha-4.jpg", "img/fotos/elaborada-medalha-marfim.jpg",
+        "img/fotos/elaborada-lacre.jpg", "img/fotos/elaborada-lacre-4.jpg",
+        "img/fotos/elaborada-canudo.jpg", "img/fotos/elaborada-canudo-4.jpg",
+        "img/fotos/elaborada-terco-dourado.jpg", "img/fotos/elaborada-terco-dourado-4.jpg",
+        "img/fotos/elaborada-pascoa.jpg", "img/fotos/elaborada-pascoa-4.jpg",
+        "img/fotos/elaborada-listras.jpg", "img/fotos/elaborada-formatura.jpg",
+      ],
+    },
+  ],
+
+  // ---------- ADICIONAIS ----------
+  // preco        = quanto soma por unidade
+  // materialFita = (só para itens que são fita) valor descontado quando a cliente traz a fita.
+  //                Para os outros itens, deixe 0.
+  // foto         = miniatura (opcional, versão -mini). "" = sem foto.
+  // fotos        = (opcional) fotos que abrem no botão "Ver fotos".
+  adicionais: [
+    {
+      nome: "Cartão colado",
+      descricao: "Cartãozinho com os nomes e a data, colado na embalagem.",
+      preco: 0.50,
+      materialFita: 0,
+      foto: "img/fotos/cartao-noivos-mini.jpg",
+    },
+    {
+      nome: "Fita dupla",
+      descricao: "Duas fitas sobrepostas, em cores que combinam.",
+      preco: 0.80,
+      materialFita: 0.25,
+      foto: "img/fotos/laco-duplo-mini.jpg",
+    },
+    {
+      nome: "Tag personalizada",
+      descricao: "Tag impressa com a arte do seu evento, presa ao laço.",
+      preco: 0.70,
+      materialFita: 0,
+      foto: "img/fotos/cartao-tag-mini.jpg",
+    },
+    {
+      nome: "Caixinha individual",
+      descricao: "Cada bem-casado na sua caixinha. Perfeito como lembrancinha.",
+      preco: 2.00,
+      materialFita: 0,
+      foto: "",
+    },
+    {
+      nome: "Mini terço",
+      descricao: "Terço delicado preso ao laço. Lindo para batizados, primeira comunhão e casamentos religiosos.",
+      preco: 2.00,
+      materialFita: 0,
+      foto: "img/fotos/elaborada-terco-rosa-mini.jpg",
+      fotos: [
+        "img/fotos/elaborada-terco-rosa.jpg", "img/fotos/elaborada-terco-rosa-4.jpg",
+        "img/fotos/elaborada-terco-dourado.jpg", "img/fotos/elaborada-terco-dourado-4.jpg",
+      ],
+    },
+    {
+      nome: "Pingente de pombinha",
+      descricao: "Pombinha do Espírito Santo no centro do laço. Perfeita para batizados e crismas.",
+      preco: 1.50,
+      materialFita: 0,
+      foto: "img/fotos/elaborada-pombinha-mini.jpg",
+      fotos: ["img/fotos/elaborada-pombinha.jpg", "img/fotos/elaborada-pombinha-4.jpg"],
+    },
+    {
+      nome: "Lacre de cera",
+      descricao: "Selo de cera com as iniciais, sobre uma faixa de fita. Acabamento clássico e elegante.",
+      preco: 1.50,
+      materialFita: 0,
+      foto: "img/fotos/elaborada-lacre-mini.jpg",
+      fotos: ["img/fotos/elaborada-lacre.jpg", "img/fotos/elaborada-lacre-4.jpg"],
+    },
+  ],
+
+  // ---------- DESCONTO POR QUANTIDADE ----------
+  // A partir de X unidades, ganha Y% de desconto no total.
+  // Vale sempre a maior faixa alcançada. Para não dar desconto, deixe:  descontos: [],
+  // Exemplo:  descontos: [ { aPartirDe: 300, percentual: 5 } ],
+  descontos: [],
+
+  // ---------- PAGAMENTO E CONDIÇÕES ----------
+  // sinalPercentual = parte do total paga para reservar a data. O resumo e a
+  //                   mensagem mostram o valor do sinal e o que fica para a entrega.
+  //                   Para não mostrar, deixe 0. Se mudar, ajuste também o texto abaixo.
+  sinalPercentual: 30,
+  // Cada linha vira um item da lista "Como funciona", no fim do orçamento.
+  condicoes: [
+    "Para reservar a data, pedimos um sinal de 30% na semana da encomenda.",
+    "O restante é pago na entrega.",
+    "Em caso de cancelamento, o sinal não é devolvido.",
+    "Entrega a combinar: você pode retirar, chamar um Uber ou, se tivermos disponibilidade, pedir que a gente leve, com uma taxa conforme a distância.",
+  ],
+
+  // ---------- TEXTO DA FITA PRÓPRIA ----------
+  textoFita: "Tem uma fita especial, na cor exata da sua festa? Pode trazer! Nesse caso, tiramos do valor o custo do material da fita. O trabalho de cortar, laçar e finalizar cada bem-casado continua o mesmo, feito à mão com todo o carinho, por isso ele segue no preço.",
+};
+/* ===================== FIM DAS CONFIGURAÇÕES ===================== */
+/* (Daqui para baixo é o funcionamento da página. Não precisa mexer.) */
+
+
+(function () {
+  'use strict';
+
+  const C = CONFIG;
+  const $ = (s, el) => (el || document).querySelector(s);
+
+  // ---------- utilidades ----------
+  const centavos = v => Math.round((Number(v) || 0) * 100);
+  const formatador = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  // "R$ 1.234,56" — com espaço que não quebra linha (para a tela)
+  const brlTela = c => formatador.format(c / 100).replace(/\s/g, ' ');
+  // "R$ 1.234,56" — com espaço normal (para a mensagem do WhatsApp)
+  const brl = c => formatador.format(c / 100).replace(/\s/g, ' ');
+  const esc = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const plural = (n, um, varios) => n === 1 ? um : varios;
+  const numeroWhats = String(C.whatsapp).replace(/\D/g, '');
+
+  // "5548999988898" → "48 99998-8898"
+  function telefoneLegivel(n) {
+    let d = n.startsWith('55') && n.length > 11 ? n.slice(2) : n;
+    if (d.length < 10) return d;
+    const ddd = d.slice(0, 2), resto = d.slice(2);
+    return `${ddd} ${resto.slice(0, resto.length - 4)}-${resto.slice(-4)}`;
+  }
+
+  // identificadores internos a partir da posição na lista
+  C.embalagens.forEach((e, i) => { e.id = 'emb' + i; e.fotos = e.fotos || []; });
+  C.adicionais.forEach((a, i) => { a.id = 'adic' + i; a.fotos = a.fotos || []; });
+  const faixasOrdenadas = (C.descontos || []).slice().sort((a, b) => a.aPartirDe - b.aPartirDe);
+
+  // Conjuntos de fotos que o visualizador sabe abrir
+  const fotosGaleria = (C.galeria || []).map(([foto, legenda, grupo]) => ({ foto, legenda, grupo: grupo || '' }));
+  const albuns = { galeria: fotosGaleria };
+  C.embalagens.concat(C.adicionais).forEach(x => {
+    albuns[x.id] = x.fotos.map(foto => ({ foto, legenda: x.nome }));
+  });
+
+  /* ======================= PÁGINA DO CLIENTE ======================= */
+
+  const estado = {
+    quantidade: C.quantidadeInicial,
+    embalagem: C.embalagens[0].id,
+    adicionais: new Set(),
+    fornecerFita: false,
+  };
+
+  function faixaAtual(q) {
+    let f = null;
+    faixasOrdenadas.forEach(x => { if (q >= x.aPartirDe) f = x; });
+    return f;
+  }
+  function proximaFaixa(q) {
+    return faixasOrdenadas.find(x => q < x.aPartirDe) || null;
+  }
+
+  function calcular() {
+    const emb = C.embalagens.find(e => e.id === estado.embalagem) || C.embalagens[0];
+    const adics = C.adicionais.filter(a => estado.adicionais.has(a.id));
+    const base = centavos(C.precoBase);
+    const acrEmb = centavos(emb.acrescimo);
+    const somaAdic = adics.reduce((s, a) => s + centavos(a.preco), 0);
+    const fitaPossivel = centavos(emb.materialFita) +
+      adics.reduce((s, a) => s + centavos(a.materialFita), 0);
+    const descontoFita = estado.fornecerFita ? fitaPossivel : 0;
+    const unitCheio = Math.max(0, base + acrEmb + somaAdic - descontoFita);
+    const q = estado.quantidade;
+    const valida = Number.isInteger(q) && q >= C.quantidadeMinima;
+    const faixa = valida ? faixaAtual(q) : null;
+    const pct = faixa ? faixa.percentual : 0;
+    const unit = Math.round(unitCheio * (100 - pct) / 100);
+    const total = valida ? unit * q : 0;
+    const pctSinal = Math.min(100, Math.max(0, Number(C.sinalPercentual) || 0));
+    const sinal = Math.round(total * pctSinal / 100);
+    return {
+      emb, adics, base, acrEmb, somaAdic, fitaPossivel, descontoFita,
+      unitCheio, pct, unit, q, valida, total,
+      pctSinal, sinal, restante: total - sinal,
+    };
+  }
+
+  // Cartão de embalagem: foto grande em cima, nome e preço embaixo
+  function cartaoEmbalagem(x) {
+    const n = x.fotos.length;
+    const acr = centavos(x.acrescimo);
+    const foto = x.foto
+      ? `<span class="emb-foto"><img src="${esc(x.foto)}" alt="" loading="lazy" width="600" height="600"></span>`
+      : `<span class="emb-foto sem-foto"><img src="img/icone-embalagens.jpg" alt="" loading="lazy" width="200" height="200"></span>`;
+    return `
+      <div class="emb-envolve${n ? ' tem-fotos' : ''}">
+        <label class="emb">
+          <input type="radio" name="embalagem" value="${x.id}" ${x.id === estado.embalagem ? 'checked' : ''}>
+          <span class="emb-caixa">
+            ${foto}
+            <span class="marca redonda"></span>
+            <span class="emb-corpo">
+              <span class="emb-linha">
+                <span class="opcao-nome">${esc(x.nome)}</span>
+                <span class="emb-preco${acr ? '' : ' incluida'}">${acr ? '+ ' + brlTela(acr) + '/un' : 'Incluída'}</span>
+              </span>
+              <span class="opcao-desc">${esc(x.descricao)}</span>
+            </span>
+          </span>
+        </label>
+        ${n ? `<button type="button" class="ver-fotos" data-album="${x.id}">
+          <svg aria-hidden="true"><use href="#icone-fotos"/></svg>Ver ${n} ${plural(n, 'foto', 'fotos')}</button>` : ''}
+      </div>`;
+  }
+
+  // Galeria: botões de filtro por grupo + trilho de fotos com legenda
+  function montarGaleria() {
+    const grupos = [...new Set(fotosGaleria.map(g => g.grupo).filter(Boolean))];
+    const filtros = $('#filtros');
+    filtros.hidden = grupos.length < 2;
+    filtros.innerHTML = ['Todos'].concat(grupos).map((g, i) =>
+      `<button type="button" class="filtro" data-grupo="${i ? esc(g) : ''}" aria-pressed="${i === 0}">${esc(g)}</button>`
+    ).join('');
+    const mostrar = grupo => {
+      albuns.galeria = grupo ? fotosGaleria.filter(g => g.grupo === grupo) : fotosGaleria;
+      $('#galeria').innerHTML = albuns.galeria.map((g, i) => `
+        <button type="button" class="galeria-item" data-album="galeria" data-i="${i}" aria-label="Ampliar foto: ${esc(g.legenda)}">
+          <span class="moldura"><img src="${esc(g.foto)}" alt="${esc(g.legenda)}" loading="lazy" width="1000" height="1000"></span>
+          <span class="legenda">${esc(g.legenda)}</span>
+        </button>`).join('');
+      $('#galeria').scrollLeft = 0;
+    };
+    filtros.addEventListener('click', e => {
+      const b = e.target.closest('.filtro');
+      if (!b) return;
+      filtros.querySelectorAll('.filtro').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      mostrar(b.dataset.grupo);
+    });
+    mostrar('');
+    $('#galeria-secao').hidden = !fotosGaleria.length;
+  }
+
+  // Cartão de opção em linha (adicionais = checkbox quadrado)
+  function cartaoOpcao(x, precoTxt) {
+    const foto = x.foto
+      ? `<span class="foto"><img src="${esc(x.foto)}" alt="" loading="lazy" width="600" height="600"></span>`
+      : "";
+    const n = x.fotos.length;
+    return `
+      <div class="opcao-envolve${n ? " tem-fotos" : ""}">
+        <label class="opcao">
+          <input type="checkbox" value="${x.id}">
+          <span class="opcao-caixa${foto ? "" : " sem-foto"}">
+            ${foto}
+            <span class="opcao-texto">
+              <span class="opcao-topo">
+                <span class="opcao-nome menor">${esc(x.nome)}</span>
+                <span class="opcao-preco">${precoTxt}</span>
+              </span>
+              <span class="opcao-desc">${esc(x.descricao)}</span>
+            </span>
+            <span class="marca quadrada"></span>
+          </span>
+        </label>
+        ${n ? `<button type="button" class="ver-fotos" data-album="${x.id}">
+          <svg aria-hidden="true"><use href="#icone-fotos"/></svg>Ver ${n} ${plural(n, "foto", "fotos")}</button>` : ""}
+      </div>`;
+  }
+
+  function montarCliente() {
+    document.title = `Orçamento de Bem-Casados · ${C.nomeNegocio}`;
+    $('#nome-negocio').textContent = `${C.nomeNegocio} · Bem-casados`;
+    $('#frase').textContent = C.frase;
+    $('#texto-fita').textContent = C.textoFita;
+    $('#texto-minimo').innerHTML = `Pedido mínimo de <b>${C.quantidadeMinima} unidades</b>.`;
+    $('#telefone-texto').textContent = telefoneLegivel(numeroWhats);
+    $('#telefone').href = `https://wa.me/${numeroWhats}`;
+    $('#telefone').setAttribute('aria-label', `WhatsApp ${telefoneLegivel(numeroWhats)}`);
+    const condicoes = (C.condicoes || []).filter(Boolean);
+    $('#condicoes').innerHTML = condicoes.map(t => `<li>${esc(t)}</li>`).join('');
+    $('#bloco-condicoes').hidden = !condicoes.length;
+
+    // foto da tela inicial
+    if (C.fotoCapa) {
+      $('#hero-foto').src = C.fotoCapa;
+      $('#hero-foto').alt = C.legendaCapa || '';
+      $('#hero-legenda').textContent = C.legendaCapa || '';
+    } else {
+      $('#hero-foto').closest('figure').hidden = true;
+    }
+
+    // galeria
+    montarGaleria();
+
+    const inputQ = $('#quantidade');
+    inputQ.min = C.quantidadeMinima;
+    inputQ.step = 1;
+    inputQ.value = estado.quantidade;
+
+    // faixas de desconto
+    $('#faixas').innerHTML = faixasOrdenadas.map(f =>
+      `<span class="faixa" data-faixa="${f.aPartirDe}">${f.aPartirDe}+ un · ${f.percentual}% de desconto</span>`
+    ).join('');
+    $('#faixas').hidden = !faixasOrdenadas.length;
+
+    // embalagens e adicionais
+    $('#embalagens').innerHTML = C.embalagens.map(cartaoEmbalagem).join('');
+    $('#adicionais').innerHTML = C.adicionais.map(a => cartaoOpcao(a,
+      '+ ' + brlTela(centavos(a.preco)) + '/un')).join('');
+
+    // data mínima = hoje
+    const hoje = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    $('#data').min = `${hoje.getFullYear()}-${pad(hoje.getMonth() + 1)}-${pad(hoje.getDate())}`;
+
+    // ---------- eventos ----------
+    inputQ.addEventListener('input', () => {
+      const v = parseInt(inputQ.value, 10);
+      estado.quantidade = isNaN(v) ? 0 : v;
+      atualizar();
+    });
+    $('#menos').addEventListener('click', () => {
+      const q = estado.quantidade || C.quantidadeMinima;
+      estado.quantidade = Math.max(C.quantidadeMinima, q - C.passo);
+      inputQ.value = estado.quantidade;
+      atualizar();
+    });
+    $('#mais').addEventListener('click', () => {
+      const q = estado.quantidade;
+      estado.quantidade = q < C.quantidadeMinima ? C.quantidadeMinima : q + C.passo;
+      inputQ.value = estado.quantidade;
+      atualizar();
+    });
+    $('#embalagens').addEventListener('change', e => {
+      if (e.target.name === 'embalagem') { estado.embalagem = e.target.value; atualizar(); }
+    });
+    $('#adicionais').addEventListener('change', e => {
+      const id = e.target.value;
+      if (e.target.checked) estado.adicionais.add(id); else estado.adicionais.delete(id);
+      atualizar();
+    });
+    $('#fornecer-fita').addEventListener('change', e => {
+      estado.fornecerFita = e.target.checked;
+      atualizar();
+    });
+    ['nome', 'data'].forEach(id => {
+      $('#' + id).addEventListener('input', () => marcarErro(id, false));
+    });
+    $('#enviar').addEventListener('click', enviar);
+
+    // fotos: qualquer botão com data-album abre o visualizador
+    $('#pagina-cliente').addEventListener('click', e => {
+      const b = e.target.closest('[data-album]');
+      if (b) abrirVisor(b.dataset.album, Number(b.dataset.i) || 0);
+    });
+    montarVisor();
+
+    // altura do rodapé → espaço no fim da página
+    const rodape = $('#rodape');
+    const ajustarAltura = () =>
+      document.documentElement.style.setProperty('--altura-rodape', rodape.offsetHeight + 'px');
+    if ('ResizeObserver' in window) new ResizeObserver(ajustarAltura).observe(rodape);
+    window.addEventListener('resize', ajustarAltura);
+    ajustarAltura();
+
+    // esconde o rodapé enquanto a tela inicial está à vista
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entrada]) => {
+        rodape.classList.toggle('escondido', entrada.intersectionRatio > 0.45);
+      }, { threshold: [0, 0.45, 1] }).observe($('#inicio'));
+    }
+
+    atualizar();
+  }
+
+  /* ---------- visualizador de fotos ---------- */
+  const visor = { lista: [], i: 0 };
+  function mostrarFoto() {
+    const f = visor.lista[visor.i];
+    $('#visor-img').src = f.foto;
+    $('#visor-img').alt = f.legenda || '';
+    $('#visor-legenda').textContent = f.legenda || '';
+    const n = visor.lista.length;
+    $('#visor-contagem').textContent = n > 1 ? `${visor.i + 1} de ${n}` : '';
+    document.querySelectorAll('.visor .anterior, .visor .proxima').forEach(b => { b.hidden = n < 2; });
+  }
+  function passarFoto(d) {
+    const n = visor.lista.length;
+    visor.i = (visor.i + d + n) % n;
+    mostrarFoto();
+  }
+  function abrirVisor(album, i) {
+    const lista = albuns[album];
+    if (!lista || !lista.length) return;
+    const dlg = $('#visor');
+    if (typeof dlg.showModal !== 'function') { window.open(lista[i].foto, '_blank'); return; }
+    visor.lista = lista; visor.i = i;
+    mostrarFoto();
+    dlg.showModal();
+  }
+  function montarVisor() {
+    const dlg = $('#visor');
+    dlg.addEventListener('click', e => {
+      const acao = e.target.closest('[data-visor]');
+      if (acao) {
+        const a = acao.dataset.visor;
+        if (a === 'fechar') dlg.close(); else passarFoto(a === 'proxima' ? 1 : -1);
+      } else if (e.target === dlg || e.target.classList.contains('visor-corpo')) dlg.close();
+    });
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') passarFoto(1);
+      if (e.key === 'ArrowLeft') passarFoto(-1);
+    });
+    let x0 = null;
+    dlg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', e => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 45 && visor.lista.length > 1) passarFoto(dx < 0 ? 1 : -1);
+    });
+  }
+
+  function atualizar() {
+    const r = calcular();
+
+    // quantidade e faixas
+    const erroQ = $('#erro-quantidade');
+    if (!r.valida) {
+      erroQ.textContent = `O pedido mínimo é de ${C.quantidadeMinima} unidades.`;
+      erroQ.hidden = false;
+    } else erroQ.hidden = true;
+
+    const faixa = r.valida ? faixaAtual(r.q) : null;
+    document.querySelectorAll('.faixa').forEach(el => {
+      el.classList.toggle('ativa', !!faixa && Number(el.dataset.faixa) === faixa.aPartirDe);
+    });
+    const prox = proximaFaixa(Math.max(r.q, 0));
+    let dica = '';
+    if (r.valida && prox) {
+      const faltam = prox.aPartirDe - r.q;
+      dica = `Faltam ${faltam} ${plural(faltam, 'unidade', 'unidades')} para ganhar ${prox.percentual}% de desconto.`;
+    } else if (r.valida && faixa) {
+      dica = `Você já tem o maior desconto: ${faixa.percentual}%.`;
+    }
+    $('#dica-desconto').textContent = dica;
+
+    // fita
+    $('#valor-fita').textContent = r.fitaPossivel
+      ? `− ${brlTela(r.fitaPossivel)} por unidade (material da fita)`
+      : '';
+
+    // rodapé
+    if (r.valida) {
+      $('#un').textContent = brlTela(r.unit);
+      $('#un-antigo').hidden = !r.pct;
+      $('#un-antigo').textContent = r.pct ? brlTela(r.unitCheio) : '';
+      $('#rotulo-total').textContent = `Total · ${r.q} un`;
+      $('#total').textContent = brlTela(r.total);
+    } else {
+      $('#un').textContent = brlTela(r.unitCheio);
+      $('#un-antigo').hidden = true;
+      $('#rotulo-total').textContent = `Mínimo de ${C.quantidadeMinima} un`;
+      $('#total').textContent = '—';
+    }
+    const selo = $('#selo-desconto');
+    selo.hidden = !r.pct;
+    if (r.pct) selo.textContent = `${r.pct}% de desconto por quantidade aplicado`;
+    $('#enviar').classList.toggle('inativo', !r.valida);
+
+    // resumo detalhado
+    const L = [];
+    const linha = (a, b, cls) => L.push(`<div class="resumo-linha ${cls || ''}"><span>${a}</span><span>${b}</span></div>`);
+    linha('Bem-casado (com embalagem simples)', brlTela(r.base), 'sub');
+    if (r.acrEmb) linha(`Embalagem ${esc(r.emb.nome)}`, '+ ' + brlTela(r.acrEmb), 'sub');
+    else linha(`Embalagem ${esc(r.emb.nome)}`, 'incluída', 'sub');
+    r.adics.forEach(a => linha(esc(a.nome), '+ ' + brlTela(centavos(a.preco)), 'sub'));
+    if (r.descontoFita) linha('Fita fornecida por você (material)', '− ' + brlTela(r.descontoFita), 'desconto');
+    linha('Preço por unidade', brlTela(r.unitCheio), 'forte');
+    if (r.valida) {
+      if (r.pct) {
+        linha(`Desconto de ${r.pct}% por quantidade`, '− ' + brlTela(r.unitCheio - r.unit) + '/un', 'desconto');
+        linha('Preço final por unidade', brlTela(r.unit), 'forte');
+      }
+      linha('Quantidade', `× ${r.q} unidades`, 'sub');
+      linha('Total estimado', brlTela(r.total), 'total');
+      if (r.sinal) {
+        linha(`Sinal para reservar a data (${r.pctSinal}%)`, brlTela(r.sinal), 'sub');
+        linha('Restante, pago na entrega', brlTela(r.restante), 'sub');
+      }
+    } else {
+      linha('Quantidade', `mínimo de ${C.quantidadeMinima} unidades`, 'sub');
+    }
+    $('#resumo').innerHTML = L.join('');
+  }
+
+  function marcarErro(id, ligado) {
+    const campo = $('#campo-' + id);
+    campo.classList.toggle('invalido', ligado);
+    $('.erro', campo).hidden = !ligado;
+  }
+
+  function formatarData(iso) {
+    const [a, m, d] = iso.split('-').map(Number);
+    const dt = new Date(a, m - 1, d);
+    const semana = dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+    return `${semana}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${a}`;
+  }
+
+  function montarMensagem(r, nome, data, obs) {
+    const L = [];
+    L.push('Olá! Montei meu orçamento de bem-casados pelo site e gostaria de fazer o pedido:');
+    L.push('');
+    L.push(`*Nome:* ${nome}`);
+    L.push(`*Data do evento:* ${formatarData(data)}`);
+    L.push('');
+    L.push(`*Quantidade:* ${r.q} unidades`);
+    L.push(`*Embalagem:* ${r.emb.nome} ${r.acrEmb ? `(+ ${brl(r.acrEmb)}/un)` : '(incluída)'}`);
+    if (r.adics.length) {
+      L.push('*Adicionais:*');
+      r.adics.forEach(a => L.push(`• ${a.nome} (+ ${brl(centavos(a.preco))}/un)`));
+    } else {
+      L.push('*Adicionais:* nenhum');
+    }
+    if (estado.fornecerFita) {
+      L.push(`*Fita:* vou fornecer a fita (− ${brl(r.descontoFita)}/un do material)`);
+    }
+    if (obs) { L.push(''); L.push('*Observações:*'); L.push(obs); }
+    L.push('');
+    L.push(`*Preço por unidade:* ${brl(r.unitCheio)}`);
+    if (r.pct) L.push(`*Com ${r.pct}% de desconto por quantidade:* ${brl(r.unit)}/un`);
+    L.push(`*Total estimado:* ${brl(r.total)}`);
+    if (r.sinal) {
+      L.push(`*Sinal (${r.pctSinal}%):* ${brl(r.sinal)}`);
+      L.push(`*Restante na entrega:* ${brl(r.restante)}`);
+    }
+    L.push('');
+    if ((C.condicoes || []).some(Boolean)) {
+      L.push('_Li as condições de pagamento, cancelamento e entrega._');
+    }
+    L.push('_Valor estimado, sujeito à confirmação da disponibilidade da data._');
+    return L.join('\n');
+  }
+
+  function enviar(ev) {
+    const r = calcular();
+    const nome = $('#nome').value.trim();
+    const data = $('#data').value;
+    const obs = $('#observacoes').value.trim();
+
+    let primeiroErro = null;
+    if (!r.valida) primeiroErro = primeiroErro || $('#passo-quantidade');
+    marcarErro('nome', !nome);
+    if (!nome) primeiroErro = primeiroErro || $('#campo-nome');
+    marcarErro('data', !data);
+    if (!data) primeiroErro = primeiroErro || $('#campo-data');
+
+    if (primeiroErro) {
+      ev.preventDefault();
+      primeiroErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const campo = primeiroErro.querySelector('input');
+      if (campo) setTimeout(() => campo.focus({ preventScroll: true }), 350);
+      return;
+    }
+
+    const texto = montarMensagem(r, nome, data, obs);
+    // o link é montado na hora do toque, então sempre leva as escolhas atuais
+    ev.currentTarget.href = `https://wa.me/${numeroWhats}?text=${encodeURIComponent(texto)}`;
+  }
+
+
+  /* ======================= ÁREA DE CUSTOS =======================
+     Abre com #custos no fim do endereço. Os números ficam salvos só no
+     navegador deste aparelho (localStorage) e nunca entram no código.   */
+
+  const CHAVE = 'bem-casados-custos-v1';
+  let custos = null;          // null = ainda não começou
+  const painel = $('#pagina-admin');
+
+  const num = v => {
+    let s = String(v == null ? '' : v).trim();
+    if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+    const n = parseFloat(s);
+    return isNaN(n) ? 0 : n;
+  };
+  const reais = v => brlTela(Math.round(v * 100));
+  const pctTxt = v => (Math.round(v * 10) / 10).toLocaleString('pt-BR') + '%';
+
+  function carregar() {
+    try { const t = localStorage.getItem(CHAVE); return t ? JSON.parse(t) : null; }
+    catch (e) { return null; }
+  }
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(custos)); } catch (e) { /* sem armazenamento */ }
+  }
+
+  function custosVazios() {
+    const c = {
+      ingredientes: [{ nome: '', precoPago: '', qtdEmbalagem: '', qtdUsada: '' }],
+      rendimento: '', outrosPorFornada: '', horaTrabalho: '', minutosBase: '',
+      margemDesejada: '30', embalagens: {}, adicionais: {},
+    };
+    C.embalagens.forEach(e => { c.embalagens[e.nome] = { material: '', minutos: '' }; });
+    C.adicionais.forEach(a => { c.adicionais[a.nome] = { material: '', minutos: '' }; });
+    return c;
+  }
+  function custosExemplo() {
+    const c = custosVazios();
+    // Receita da Chris (rende ± 35). Os preços são estimativas de mercado (nov/2026):
+    // troque pelo que você paga de verdade.
+    c.ingredientes = [
+      { nome: 'Ovos (dúzia)', precoPago: '12,00', qtdEmbalagem: '12', qtdUsada: '7' },
+      { nome: 'Açúcar da massa (7 colheres de sopa ≈ 100 g)', precoPago: '5,00', qtdEmbalagem: '1000', qtdUsada: '100' },
+      { nome: 'Farinha de trigo (g)', precoPago: '6,00', qtdEmbalagem: '1000', qtdUsada: '250' },
+      { nome: 'Leite condensado Moça, doce de leite (latas por receita)', precoPago: '10,00', qtdEmbalagem: '1', qtdUsada: '2' },
+      { nome: 'Açúcar da calda (4 xícaras ≈ 700 g)', precoPago: '5,00', qtdEmbalagem: '1000', qtdUsada: '700' },
+    ];
+    c.rendimento = '35';
+    // gás: forno, calda e a parte de 1 receita na panela de pressão (ela cozinha 10+ latas de uma vez).
+    // A conta dá uns R$ 3; R$ 5 deixa margem enquanto o tempo da pressão não é medido.
+    c.outrosPorFornada = '5,00';
+    c.horaTrabalho = '25,00';
+    c.minutosBase = '4'; // bater, assar, cortar, rechear e passar na calda
+    // Simples = celofane + crepom + fundo de papel manteiga + laço de cetim
+    const exEmb = [['0,40', '2,5'], ['0,70', '3'], ['1,40', '4']];
+    C.embalagens.forEach((e, i) => {
+      const x = exEmb[i] || ['0,50', '2'];
+      c.embalagens[e.nome] = { material: x[0], minutos: x[1] };
+    });
+    const exAdic = [['0,15', '0,5'], ['0,25', '1'], ['0,25', '0,5'], ['0,90', '0,5']];
+    C.adicionais.forEach((a, i) => {
+      const x = exAdic[i] || ['0,20', '0,5'];
+      c.adicionais[a.nome] = { material: x[0], minutos: x[1] };
+    });
+    return c;
+  }
+  // garante que toda embalagem/adicional do CONFIG tenha campos (se forem criados depois)
+  function completar(c) {
+    const base = custosVazios();
+    const r = Object.assign(base, c);
+    r.embalagens = r.embalagens || {}; r.adicionais = r.adicionais || {};
+    C.embalagens.forEach(e => { if (!r.embalagens[e.nome]) r.embalagens[e.nome] = { material: '', minutos: '' }; });
+    C.adicionais.forEach(a => { if (!r.adicionais[a.nome]) r.adicionais[a.nome] = { material: '', minutos: '' }; });
+    if (!Array.isArray(r.ingredientes) || !r.ingredientes.length) r.ingredientes = base.ingredientes;
+    return r;
+  }
+
+  function campo(rotulo, caminho, valor, op) {
+    op = op || {};
+    return `<label class="campo ${op.classe || ''}">
+      <span class="campo-rotulo">${rotulo}</span>
+      <span class="campo-entrada">
+        ${op.prefixo ? `<i>${op.prefixo}</i>` : ''}
+        <input type="text" inputmode="${op.texto ? 'text' : 'decimal'}" data-caminho="${esc(caminho)}"
+               value="${esc(valor)}" placeholder="${esc(op.placeholder || '')}" autocomplete="off">
+        ${op.sufixo ? `<i>${op.sufixo}</i>` : ''}
+      </span>
+    </label>`;
+  }
+
+  function renderAdmin() {
+    if (!custos) {
+      painel.innerHTML = `
+        ${topoAdmin(false)}
+        <div class="admin-card comecar">
+          <h2>Vamos descobrir quanto custa cada bem-casado?</h2>
+          <p class="admin-intro" style="margin-top:8px">Você anota quanto gasta com ingredientes, materiais e com o seu tempo.
+          A página compara com os preços que estão no site e mostra se cada opção dá lucro.</p>
+          <div class="admin-acoes">
+            <button class="botao-sec botao-cheio" data-acao="exemplo">Começar com um exemplo</button>
+            <button class="botao-sec" data-acao="zero">Começar do zero</button>
+          </div>
+        </div>`;
+      return;
+    }
+    const c = custos;
+    painel.innerHTML = `
+      ${topoAdmin(true)}
+
+      <section class="admin-card">
+        <h2>Resultado</h2>
+        <p class="ajuda">Compara o custo de cada bem-casado com o preço que está no site.
+        O <b>lucro</b> é o que sobra depois de pagar ingredientes, materiais <b>e o seu próprio trabalho</b>.</p>
+        ${campo('Margem de lucro que você quer ter', 'margemDesejada', c.margemDesejada, { sufixo: '%' })}
+        <div id="resultados" style="margin-top:14px"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Receita</h2>
+        <p class="ajuda">Para cada ingrediente: quanto você pagou, o tamanho da embalagem e quanto usa numa receita.
+        Use a mesma medida nos dois campos (gramas com gramas, unidades com unidades).</p>
+        <div id="lista-ingredientes"></div>
+        <button class="botao-sec" data-acao="add-ing">+ Adicionar ingrediente</button>
+        <div class="grade" style="margin-top:16px">
+          ${campo('Bem-casados que a receita rende', 'rendimento', c.rendimento, { sufixo: 'un' })}
+          ${campo('Gás, energia e outros gastos por receita', 'outrosPorFornada', c.outrosPorFornada, { prefixo: 'R$' })}
+        </div>
+        <div class="total-receita" id="total-receita"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Seu trabalho</h2>
+        <p class="ajuda">O seu tempo também é custo. Os minutos são por unidade, em média.</p>
+        <div class="grade">
+          ${campo('Quanto vale 1 hora do seu trabalho', 'horaTrabalho', c.horaTrabalho, { prefixo: 'R$' })}
+          ${campo('Minutos para fazer 1 bem-casado (sem embalar)', 'minutosBase', c.minutosBase, { sufixo: 'min' })}
+        </div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Embalagens</h2>
+        <p class="ajuda">Material de cada embalagem por unidade (papel, fita, laço, saquinho…) e o tempo para embalar.</p>
+        ${C.embalagens.map(e => `
+          <div class="item-custo">
+            <h3>${esc(e.nome)}</h3>
+            <div class="grade">
+              ${campo('Material por unidade', `embalagens|${e.nome}|material`, c.embalagens[e.nome].material, { prefixo: 'R$' })}
+              ${campo('Minutos para embalar', `embalagens|${e.nome}|minutos`, c.embalagens[e.nome].minutos, { sufixo: 'min' })}
+            </div>
+          </div>`).join('')}
+      </section>
+
+      <section class="admin-card">
+        <h2>Adicionais</h2>
+        <p class="ajuda">Material e tempo de cada adicional, por unidade.</p>
+        ${C.adicionais.map(a => `
+          <div class="item-custo">
+            <h3>${esc(a.nome)}</h3>
+            <div class="grade">
+              ${campo('Material por unidade', `adicionais|${a.nome}|material`, c.adicionais[a.nome].material, { prefixo: 'R$' })}
+              ${campo('Minutos por unidade', `adicionais|${a.nome}|minutos`, c.adicionais[a.nome].minutos, { sufixo: 'min' })}
+            </div>
+          </div>`).join('')}
+      </section>`;
+    renderIngredientes();
+    atualizarCustos();
+  }
+
+  function topoAdmin(comAcoes) {
+    return `
+      <a href="#" class="voltar">← Voltar para a página do cliente</a>
+      <h1>Controle de custos</h1>
+      <p class="admin-intro">Esta área é só sua. Os números ficam salvos <b>apenas neste aparelho</b>:
+      não aparecem para os clientes e não vão para o GitHub. Faça um backup de vez em quando.</p>
+      ${comAcoes ? `
+      <div class="admin-acoes">
+        <button class="botao-sec" data-acao="exportar">Baixar backup</button>
+        <button class="botao-sec" data-acao="importar">Restaurar backup</button>
+        <button class="botao-sec perigo" data-acao="apagar">Apagar tudo</button>
+      </div>` : `
+      <div class="admin-acoes">
+        <button class="botao-sec" data-acao="importar">Restaurar backup</button>
+      </div>`}
+      <input type="file" id="arquivo-backup" accept=".json,application/json" hidden>`;
+  }
+
+  function renderIngredientes() {
+    $('#lista-ingredientes').innerHTML = custos.ingredientes.map((ing, i) => `
+      <div class="ingrediente">
+        <div class="grade">
+          ${campo('Ingrediente', `ingredientes|${i}|nome`, ing.nome, { classe: 'inteira', texto: true, placeholder: 'Ex.: farinha de trigo' })}
+          ${campo('Preço pago', `ingredientes|${i}|precoPago`, ing.precoPago, { prefixo: 'R$', classe: 'inteira' })}
+          ${campo('Qtd. na embalagem', `ingredientes|${i}|qtdEmbalagem`, ing.qtdEmbalagem, { placeholder: 'Ex.: 1000' })}
+          ${campo('Qtd. usada na receita', `ingredientes|${i}|qtdUsada`, ing.qtdUsada, { placeholder: 'Ex.: 500' })}
+        </div>
+        <div class="ingrediente-rodape">
+          <span>Custo na receita: <b data-custo-ing="${i}"></b></span>
+          <button class="link-remover" data-acao="rem-ing" data-i="${i}">Remover</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function calcularCustos() {
+    const c = custos;
+    const rend = num(c.rendimento);
+    const porIng = c.ingredientes.map(i => {
+      const qe = num(i.qtdEmbalagem);
+      return qe > 0 ? num(i.precoPago) / qe * num(i.qtdUsada) : 0;
+    });
+    const receita = porIng.reduce((a, b) => a + b, 0);
+    const receitaUn = rend > 0 ? receita / rend : 0;
+    const geraisUn = rend > 0 ? num(c.outrosPorFornada) / rend : 0;
+    const hora = num(c.horaTrabalho);
+    const tempo = min => num(min) / 60 * hora;
+    const maoBase = tempo(c.minutosBase);
+    const custoBase = receitaUn + geraisUn + maoBase;
+    const margem = Math.min(95, Math.max(0, num(c.margemDesejada)));
+    const maiorDesc = faixasOrdenadas.length ? faixasOrdenadas[faixasOrdenadas.length - 1] : null;
+
+    const avaliar = (custo, preco) => {
+      const lucro = preco - custo;
+      const m = preco > 0 ? lucro / preco * 100 : (custo > 0 ? -100 : 0);
+      const sugerido = Math.ceil(custo / (1 - margem / 100) * 20 - 1e-9) / 20; // arredonda p/ cima em 5 centavos
+      const status = lucro < 0 ? 'ruim' : (m + 1e-9 >= margem ? 'bom' : 'atencao');
+      return { custo, preco, lucro, margem: m, sugerido, status };
+    };
+
+    const embalagens = C.embalagens.map(e => {
+      const d = c.embalagens[e.nome] || {};
+      const mat = num(d.material), mao = tempo(d.minutos);
+      const custo = custoBase + mat + mao;
+      const preco = num(C.precoBase) + num(e.acrescimo);
+      const r = avaliar(custo, preco);
+      r.nome = e.nome;
+      r.partes = [
+        ['Ingredientes', receitaUn], ['Gás, energia e outros', geraisUn],
+        ['Seu trabalho (fazer)', maoBase], ['Material da embalagem', mat], ['Seu trabalho (embalar)', mao],
+      ];
+      if (maiorDesc) r.lucroDesc = preco * (1 - maiorDesc.percentual / 100) - custo;
+      return r;
+    });
+    const adicionais = C.adicionais.map(a => {
+      const d = c.adicionais[a.nome] || {};
+      const mat = num(d.material), mao = tempo(d.minutos);
+      const r = avaliar(mat + mao, num(a.preco));
+      r.nome = a.nome;
+      r.partes = [['Material', mat], ['Seu trabalho', mao]];
+      return r;
+    });
+    return { porIng, receita, receitaUn, geraisUn, rend, embalagens, adicionais, margem, maiorDesc };
+  }
+
+  const rotuloStatus = { bom: 'Preço saudável', atencao: 'Margem baixa', ruim: 'Prejuízo' };
+
+  function cardResultado(r, k) {
+    return `
+      <div class="resultado">
+        <div class="resultado-topo">
+          <h3>${esc(r.nome)}</h3>
+          <span class="etiqueta ${r.status}">${rotuloStatus[r.status]}</span>
+        </div>
+        <div class="resultado-numeros">
+          <div><small>Custo</small><b>${reais(r.custo)}</b></div>
+          <div><small>Preço no site</small><b>${reais(r.preco)}</b></div>
+          <div><small>Lucro</small><b>${reais(r.lucro)}</b></div>
+        </div>
+        ${r.lucro >= 0
+          ? `<p>Margem: <b>${pctTxt(r.margem)}</b>. De cada R$ 100 recebidos, sobram <b>${reais(r.margem)}</b> de lucro.</p>`
+          : `<p>Cada unidade vendida dá <b>${reais(-r.lucro)}</b> de prejuízo.</p>`}
+        ${r.lucroDesc != null && k.maiorDesc ? `<p>Com o maior desconto (${k.maiorDesc.percentual}%), o lucro cai para <b>${reais(r.lucroDesc)}</b> por unidade.</p>` : ''}
+        ${r.status !== 'bom' ? `<p>Para ter ${pctTxt(k.margem)} de margem, o preço deveria ser cerca de <b>${reais(r.sugerido)}</b>.</p>` : ''}
+        <details>
+          <summary>De onde vem o custo</summary>
+          <ul>${r.partes.map(p => `<li>${p[0]}: ${reais(p[1])}</li>`).join('')}</ul>
+        </details>
+      </div>`;
+  }
+
+  function atualizarCustos() {
+    const k = calcularCustos();
+    document.querySelectorAll('[data-custo-ing]').forEach(el => {
+      el.textContent = reais(k.porIng[Number(el.dataset.custoIng)] || 0);
+    });
+    $('#total-receita').innerHTML = k.rend > 0
+      ? `Receita completa: <b>${reais(k.receita)}</b> · por bem-casado: <b>${reais(k.receitaUn)}</b> de ingredientes + <b>${reais(k.geraisUn)}</b> de outros gastos.`
+      : 'Preencha quantos bem-casados a receita rende para ver o custo por unidade.';
+    $('#resultados').innerHTML =
+      `<p class="admin-sub">Bem-casado + embalagem</p>` +
+      k.embalagens.map(r => cardResultado(r, k)).join('') +
+      `<p class="admin-sub">Adicionais (por unidade)</p>` +
+      k.adicionais.map(r => cardResultado(r, k)).join('') +
+      `<p class="nota-admin">Os preços vêm do CONFIG do site.
+       Se mudar algum preço lá, este resultado acompanha sozinho.</p>`;
+  }
+
+  function definir(obj, caminho, valor) {
+    const p = caminho.split('|');
+    let o = obj;
+    for (let i = 0; i < p.length - 1; i++) { if (o[p[i]] == null) o[p[i]] = {}; o = o[p[i]]; }
+    o[p[p.length - 1]] = valor;
+  }
+
+  function baixarBackup() {
+    const blob = new Blob([JSON.stringify(custos, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    const hoje = new Date().toISOString().slice(0, 10);
+    a.href = URL.createObjectURL(blob);
+    a.download = `custos-bem-casados-${hoje}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  let apagarArmado = null;
+  function montarAdmin() {
+    custos = carregar();
+    if (custos) custos = completar(custos);
+
+    painel.addEventListener('input', e => {
+      const cam = e.target.dataset && e.target.dataset.caminho;
+      if (!cam) return;
+      definir(custos, cam, e.target.value);
+      salvar();
+      atualizarCustos();
+    });
+
+    painel.addEventListener('click', e => {
+      const btn = e.target.closest('[data-acao]');
+      if (!btn) return;
+      const acao = btn.dataset.acao;
+      if (acao === 'exemplo') { custos = custosExemplo(); salvar(); renderAdmin(); }
+      else if (acao === 'zero') { custos = custosVazios(); salvar(); renderAdmin(); }
+      else if (acao === 'add-ing') {
+        custos.ingredientes.push({ nome: '', precoPago: '', qtdEmbalagem: '', qtdUsada: '' });
+        salvar(); renderIngredientes(); atualizarCustos();
+        const ultimos = painel.querySelectorAll('.ingrediente');
+        const novo = ultimos[ultimos.length - 1];
+        if (novo) { novo.scrollIntoView({ block: 'center' }); $('input', novo).focus({ preventScroll: true }); }
+      }
+      else if (acao === 'rem-ing') {
+        custos.ingredientes.splice(Number(btn.dataset.i), 1);
+        if (!custos.ingredientes.length) custos.ingredientes.push({ nome: '', precoPago: '', qtdEmbalagem: '', qtdUsada: '' });
+        salvar(); renderIngredientes(); atualizarCustos();
+      }
+      else if (acao === 'exportar') baixarBackup();
+      else if (acao === 'importar') $('#arquivo-backup').click();
+      else if (acao === 'apagar') {
+        // pede um segundo toque para confirmar
+        if (!btn.classList.contains('confirmar')) {
+          btn.classList.add('confirmar');
+          btn.textContent = 'Toque de novo para apagar';
+          clearTimeout(apagarArmado);
+          apagarArmado = setTimeout(() => {
+            btn.classList.remove('confirmar'); btn.textContent = 'Apagar tudo';
+          }, 4000);
+        } else {
+          custos = null;
+          try { localStorage.removeItem(CHAVE); } catch (err) { /* nada */ }
+          renderAdmin();
+        }
+      }
+    });
+
+    painel.addEventListener('change', e => {
+      if (e.target.id !== 'arquivo-backup' || !e.target.files[0]) return;
+      const leitor = new FileReader();
+      leitor.onload = () => {
+        try {
+          const dados = JSON.parse(leitor.result);
+          if (!dados || typeof dados !== 'object' || !('ingredientes' in dados)) throw new Error('formato');
+          custos = completar(dados); salvar(); renderAdmin();
+        } catch (err) {
+          const aviso = document.createElement('p');
+          aviso.className = 'erro';
+          aviso.textContent = 'Não consegui ler esse arquivo. Escolha um backup baixado por esta página.';
+          painel.insertBefore(aviso, painel.querySelector('.admin-card'));
+        }
+      };
+      leitor.readAsText(e.target.files[0]);
+    });
+  }
+
+  /* ======================= troca de telas ======================= */
+  let adminMontado = false;
+  function rotear() {
+    const admin = location.hash === '#custos';
+    $('#pagina-cliente').hidden = admin;
+    painel.hidden = !admin;
+    document.body.classList.toggle('modo-admin', admin);
+    if (admin) {
+      if (!adminMontado) { montarAdmin(); adminMontado = true; }
+      renderAdmin();
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', () => {
+    // só troca de tela ao entrar/sair de #custos (os outros # são rolagem da página)
+    const emAdmin = !painel.hidden;
+    if ((location.hash === '#custos') !== emAdmin) rotear();
+  });
+
+  montarCliente();
+  rotear();
+})();
+</script>
+</body>
+</html>
