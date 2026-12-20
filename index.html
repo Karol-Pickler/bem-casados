@@ -368,6 +368,7 @@
     vertical-align: -18px; color: var(--taupe); margin-right: 4px;
   }
   .fita-valor { display: block; font-size: 14px; color: var(--salvia-escura); font-weight: 700; margin-top: 2px; }
+  .fita-valor.acrescimo { color: var(--taupe-texto); }
 
   /* Formulário */
   .campo-form { display: block; margin-bottom: 18px; }
@@ -673,7 +674,7 @@
         <img class="passo-icone" src="img/icone-clientes.jpg" width="200" height="200" alt="" loading="lazy">
         <p class="rotulo-marca">Passo 3 de 6</p>
         <h2>Detalhes especiais</h2>
-        <p class="passo-ajuda">Opcional. Marque quantos quiser.</p>
+        <p class="passo-ajuda">Opcional. Marque quantos quiser. Vai trazer o terço, a medalha ou os cartões? Marque aqui e também no próximo passo: você paga só a colocação.</p>
       </header>
       <div id="adicionais"></div>
     </section>
@@ -683,20 +684,62 @@
       <header class="passo-topo">
         <img class="passo-icone" src="img/icone-casamentos.jpg" width="200" height="200" alt="" loading="lazy">
         <p class="rotulo-marca">Passo 4 de 6</p>
-        <h2>Quer usar a sua fita?</h2>
+        <h2>Vai trazer algum material?</h2>
+        <p class="passo-ajuda">Opcional. Marque o que você vai trazer.</p>
       </header>
       <p class="fita-texto" id="texto-fita"></p>
-      <div class="opcao-envolve">
-        <label class="opcao">
-          <input type="checkbox" id="fornecer-fita">
-          <span class="opcao-caixa sem-foto">
-            <span class="opcao-texto">
-              <span class="opcao-nome menor">Vou fornecer a fita</span>
-              <span class="fita-valor" id="valor-fita"></span>
+      <div id="materiais">
+        <div class="opcao-envolve">
+          <label class="opcao">
+            <input type="checkbox" id="fornecer-fita">
+            <span class="opcao-caixa sem-foto">
+              <span class="opcao-texto">
+                <span class="opcao-nome menor">Fita</span>
+                <span class="fita-valor" id="valor-fita"></span>
+              </span>
+              <span class="marca quadrada"></span>
             </span>
-            <span class="marca quadrada"></span>
-          </span>
-        </label>
+          </label>
+        </div>
+        <div class="opcao-envolve">
+          <label class="opcao">
+            <input type="checkbox" id="trazer-papel">
+            <span class="opcao-caixa sem-foto">
+              <span class="opcao-texto">
+                <span class="opcao-nome menor">Papel ou tecido</span>
+                <span class="fita-valor" id="valor-papel"></span>
+                <span class="opcao-desc">O celofane e o papel manteiga de dentro continuam, para proteger o doce.</span>
+              </span>
+              <span class="marca quadrada"></span>
+            </span>
+          </label>
+        </div>
+        <div class="opcao-envolve">
+          <label class="opcao">
+            <input type="checkbox" id="trazer-enfeite">
+            <span class="opcao-caixa sem-foto">
+              <span class="opcao-texto">
+                <span class="opcao-nome menor">Terço, medalha ou pingente</span>
+                <span class="fita-valor acrescimo" id="valor-enfeite"></span>
+                <span class="opcao-desc">Se marcou terço, medalha ou pombinha no passo anterior, cobramos só a colocação.</span>
+              </span>
+              <span class="marca quadrada"></span>
+            </span>
+          </label>
+        </div>
+        <div class="opcao-envolve">
+          <label class="opcao">
+            <input type="checkbox" id="trazer-cartao">
+            <span class="opcao-caixa sem-foto">
+              <span class="opcao-texto">
+                <span class="opcao-nome menor">Cartão ou tag</span>
+                <span class="fita-valor acrescimo" id="valor-cartao"></span>
+                <span class="opcao-desc">Já impressos. Se marcou cartão ou tag no passo anterior, cobramos só a colocação.</span>
+              </span>
+              <span class="marca quadrada"></span>
+            </span>
+          </label>
+        </div>
       </div>
     </section>
 
@@ -837,6 +880,7 @@ const CONFIG = {
   galeria: [
     ["img/fotos/elaborada-renda.jpg",         "Renda e pérola",               "Elaborados"],
     ["img/fotos/simples-cores.jpg",           "Crepom em várias cores",       "Simples"],
+    ["img/fotos/intermediaria-chanel.jpg",    "Crepom e laço chanel",         "Intermediários"],
     ["img/fotos/cartao-noivos.jpg",           "Cartão com os nomes dos noivos", "Com cartão", ["Cartão colado"]],
     ["img/fotos/elaborada-pombinha.jpg",      "Laço sálvia e pombinha",       "Elaborados", ["Pingente de pombinha"]],
     ["img/fotos/recheio.jpg",                 "Massa macia e doce de leite",  "Mesa e presente"],
@@ -850,7 +894,7 @@ const CONFIG = {
     ["img/fotos/simples-marfim.jpg",          "Crepom marfim",                "Simples"],
     ["img/fotos/elaborada-pascoa.jpg",        "Páscoa, com cenourinha",       "Elaborados", ["Cenourinha: valor sob consulta"]],
     ["img/fotos/mesa-porcelana.jpg",          "No suporte de porcelana",      "Mesa e presente"],
-    ["img/fotos/elaborada-listras.jpg",       "Listras, cordão e tag",        "Elaborados", ["Tag personalizada"]],
+    ["img/fotos/elaborada-listras.jpg",       "Tecido listrado e tag",        "Elaborados", ["Tag personalizada"]],
     ["img/fotos/cartao-variedade.jpg",        "Cartões e tags",               "Com cartão", ["Cartão colado", "Tag personalizada"]],
     ["img/fotos/elaborada-terco-dourado.jpg", "Branco e terço dourado",       "Elaborados", ["Mini terço"]],
     ["img/fotos/elaborada-formatura.jpg",     "Formatura",                    "Elaborados", ["Canudo com mensagem", "Tag personalizada"]],
@@ -860,6 +904,9 @@ const CONFIG = {
   // acrescimo    = quanto soma ao preço base, por unidade (0 = já incluída)
   // materialFita = custo SÓ DA FITA dessa embalagem, por unidade.
   //                É o valor descontado quando a cliente traz a própria fita.
+  // materialPapel = custo SÓ DO PAPEL DE FORA, por unidade. É o valor descontado quando
+  //                 a cliente traz papel ou tecido (o celofane e o papel manteiga continuam).
+  //                 ⚠ Valores estimados (20/12/2026). Ajuste quando souber o custo real.
   // foto         = foto do cartão (use a versão -mini, quadrada). "" = usa o desenho da marca.
   // fotos        = fotos que abrem no botão "Ver fotos". Deixe [] para esconder o botão.
   embalagens: [
@@ -868,6 +915,7 @@ const CONFIG = {
       descricao: "Celofane por dentro, papel crepom por fora, fundo de papel manteiga e laço de fita de cetim.",
       acrescimo: 0,
       materialFita: 0.15,
+      materialPapel: 0.15,
       foto: "img/fotos/simples-pessego-mini.jpg",
       fotos: [
         "img/fotos/simples-pessego.jpg", "img/fotos/simples-cores.jpg", "img/fotos/simples-marfim.jpg",
@@ -875,23 +923,27 @@ const CONFIG = {
     },
     {
       nome: "Intermediária",
-      descricao: "Papel de seda duplo, fita de cetim larga e laço bem armado.",
+      descricao: "Celofane por dentro, papel crepom por fora e laço chanel de fita de cetim, achatado e bem armado.",
       acrescimo: 1.00,
       materialFita: 0.30,
-      foto: "",
-      fotos: [],
+      materialPapel: 0.15,
+      foto: "img/fotos/intermediaria-chanel-mini.jpg",
+      fotos: ["img/fotos/intermediaria-chanel.jpg"],
     },
     {
       nome: "Elaborada",
-      descricao: "Papel texturizado, fita de gorgurão, laço chanel e pérola de acabamento.",
+      descricao: "Papel texturizado, renda ou tecido, fita de gorgurão, laço chanel e pérola de acabamento.",
       // nota = aviso em destaque no cartão (opcional)
       nota: "Terço, medalha, pombinha, lacre e canudo são adicionais: você escolhe no próximo passo.",
       acrescimo: 2.90,
       materialFita: 0.60,
+      materialPapel: 0.40,
       foto: "img/fotos/elaborada-renda-mini.jpg",
       // Só fotos SEM enfeites pagos. Fotos com terço, medalha etc. ficam no adicional de cada um.
+      // Uma foto pode ser só o caminho, ou [ "caminho", "legenda", [ adicionais que aparecem ] ].
       fotos: [
         "img/fotos/elaborada-renda.jpg", "img/fotos/elaborada-renda-4.jpg",
+        ["img/fotos/elaborada-listras.jpg", "Tecido listrado e laço de cordão", ["Tag personalizada"]],
       ],
     },
   ],
@@ -902,9 +954,12 @@ const CONFIG = {
   //                Para os outros itens, deixe 0.
   // foto         = miniatura (opcional, versão -mini). "" = sem foto.
   // fotos        = (opcional) fotos que abrem no botão "Ver fotos".
+  // trazer       = (opcional) "enfeite" ou "cartao": se a cliente disser no passo 4 que traz
+  //                esse item, cobra só a colocação (valores em MATERIAL QUE A CLIENTE TRAZ).
   adicionais: [
     {
       nome: "Cartão colado",
+      trazer: "cartao",
       descricao: "Cartãozinho com os nomes e a data, colado na embalagem.",
       preco: 0.50,
       materialFita: 0,
@@ -913,6 +968,7 @@ const CONFIG = {
     },
     {
       nome: "Tag personalizada",
+      trazer: "cartao",
       descricao: "Tag impressa com a arte do seu evento, presa ao laço.",
       preco: 0.70,
       materialFita: 0,
@@ -928,6 +984,7 @@ const CONFIG = {
     },
     {
       nome: "Mini terço",
+      trazer: "enfeite",
       descricao: "Terço delicado preso ao laço. Lindo para batizados, primeira comunhão e casamentos religiosos.",
       preco: 2.00,
       materialFita: 0,
@@ -939,6 +996,7 @@ const CONFIG = {
     },
     {
       nome: "Pingente de pombinha",
+      trazer: "enfeite",
       descricao: "Pombinha do Espírito Santo no centro do laço. Perfeita para batizados e crismas.",
       preco: 1.50,
       materialFita: 0,
@@ -956,6 +1014,7 @@ const CONFIG = {
     {
       // ⚠ PREÇO ESTIMADO pela média de mercado (20/12/2026). Confirmar quando a Chris tiver o custo real.
       nome: "Medalhinha personalizada",
+      trazer: "enfeite",
       descricao: "Medalha com moldura dourada e a inicial ou o brasão da família, presa ao laço.",
       preco: 3.00,
       materialFita: 0,
@@ -993,11 +1052,15 @@ const CONFIG = {
     "Para reservar a data, pedimos um sinal de 30% na semana da encomenda.",
     "O restante é pago na entrega.",
     "Em caso de cancelamento, o sinal não é devolvido.",
+    "Material trazido por você (fita, tecido, terço, medalha, cartão): entregue com 7 dias de antecedência e com 5% a mais, para eventuais perdas. Não nos responsabilizamos por defeitos nesse material.",
     "Entrega a combinar: você pode retirar, chamar um Uber ou, se tivermos disponibilidade, pedir que a gente leve, com uma taxa conforme a distância.",
   ],
 
-  // ---------- TEXTO DA FITA PRÓPRIA ----------
-  textoFita: "Tem uma fita especial, na cor exata da sua festa? Pode trazer! Nesse caso, tiramos do valor o custo do material da fita. O trabalho de cortar, laçar e finalizar cada bem-casado continua o mesmo, feito à mão com todo o carinho, por isso ele segue no preço.",
+  // ---------- MATERIAL QUE A CLIENTE TRAZ (passo 4) ----------
+  textoMaterial: "Tem uma fita na cor exata da festa, um tecido especial ou os terços que vão de lembrança? Pode trazer! Tiramos do valor o custo do que você trouxer. O trabalho de montar e finalizar cada bem-casado, feito à mão com todo o carinho, continua no preço.",
+  // Colocação = o que se cobra, por unidade, para prender um item que a cliente traz.
+  colocacaoEnfeite: 0.50,   // terço, medalha ou pingente
+  colocacaoCartao: 0.30,    // cartão ou tag
 };
 /* ===================== FIM DAS CONFIGURAÇÕES ===================== */
 /* (Daqui para baixo é o funcionamento da página. Não precisa mexer.) */
@@ -1047,7 +1110,9 @@ const CONFIG = {
   }));
   const albuns = { galeria: fotosGaleria };
   C.embalagens.concat(C.adicionais).forEach(x => {
-    albuns[x.id] = x.fotos.map(foto => ({ foto, legenda: x.nome }));
+    albuns[x.id] = x.fotos.map(f => Array.isArray(f)
+      ? { foto: f[0], legenda: f[1] || x.nome, extras: (f[2] || []).map(textoExtra) }
+      : { foto: f, legenda: x.nome });
   });
 
   /* ======================= PÁGINA DO CLIENTE ======================= */
@@ -1057,6 +1122,9 @@ const CONFIG = {
     embalagem: C.embalagens[0].id,
     adicionais: new Set(),
     fornecerFita: false,
+    trazerPapel: false,
+    trazerEnfeite: false,
+    trazerCartao: false,
   };
 
   function faixaAtual(q) {
@@ -1073,11 +1141,20 @@ const CONFIG = {
     const adics = C.adicionais.filter(a => estado.adicionais.has(a.id));
     const base = centavos(C.precoBase);
     const acrEmb = centavos(emb.acrescimo);
-    const somaAdic = adics.reduce((s, a) => s + centavos(a.preco), 0);
+    // item que a cliente traz: cobra só a colocação
+    const colocacao = tipo => centavos(tipo === 'enfeite' ? C.colocacaoEnfeite : C.colocacaoCartao);
+    const trazido = a => (a.trazer === 'enfeite' && estado.trazerEnfeite) || (a.trazer === 'cartao' && estado.trazerCartao);
+    const precoAdic = a => trazido(a) ? colocacao(a.trazer) : centavos(a.preco);
+    const somaAdic = adics.reduce((s, a) => s + precoAdic(a), 0);
+    // trouxe, mas não marcou nenhum item desse tipo nos adicionais: cobra uma colocação
+    const colocEnf = estado.trazerEnfeite && !adics.some(a => a.trazer === 'enfeite') ? colocacao('enfeite') : 0;
+    const colocCart = estado.trazerCartao && !adics.some(a => a.trazer === 'cartao') ? colocacao('cartao') : 0;
+    const papelPossivel = centavos(emb.materialPapel);
+    const descontoPapel = estado.trazerPapel ? papelPossivel : 0;
     const fitaPossivel = centavos(emb.materialFita) +
       adics.reduce((s, a) => s + centavos(a.materialFita), 0);
     const descontoFita = estado.fornecerFita ? fitaPossivel : 0;
-    const unitCheio = Math.max(0, base + acrEmb + somaAdic - descontoFita);
+    const unitCheio = Math.max(0, base + acrEmb + somaAdic + colocEnf + colocCart - descontoFita - descontoPapel);
     const q = estado.quantidade;
     const valida = Number.isInteger(q) && q >= C.quantidadeMinima;
     const faixa = valida ? faixaAtual(q) : null;
@@ -1088,6 +1165,7 @@ const CONFIG = {
     const sinal = Math.round(total * pctSinal / 100);
     return {
       emb, adics, base, acrEmb, somaAdic, fitaPossivel, descontoFita,
+      trazido, precoAdic, colocEnf, colocCart, papelPossivel, descontoPapel,
       unitCheio, pct, unit, q, valida, total,
       pctSinal, sinal, restante: total - sinal,
     };
@@ -1181,7 +1259,9 @@ const CONFIG = {
     document.title = `Orçamento de Bem-Casados · ${C.nomeNegocio}`;
     $('#nome-negocio').textContent = `${C.nomeNegocio} · Bem-casados`;
     $('#frase').textContent = C.frase;
-    $('#texto-fita').textContent = C.textoFita;
+    $('#texto-fita').textContent = C.textoMaterial;
+    $('#valor-enfeite').textContent = `Só a colocação: + ${brlTela(centavos(C.colocacaoEnfeite))} por unidade`;
+    $('#valor-cartao').textContent = `Só a colocação: + ${brlTela(centavos(C.colocacaoCartao))} por unidade`;
     $('#texto-minimo').innerHTML = `Pedido mínimo de <b>${C.quantidadeMinima} unidades</b>.`;
     $('#telefone-texto').textContent = telefoneLegivel(numeroWhats);
     $('#telefone').href = `https://wa.me/${numeroWhats}`;
@@ -1249,9 +1329,9 @@ const CONFIG = {
       if (e.target.checked) estado.adicionais.add(id); else estado.adicionais.delete(id);
       atualizar();
     });
-    $('#fornecer-fita').addEventListener('change', e => {
-      estado.fornecerFita = e.target.checked;
-      atualizar();
+    [['fornecer-fita', 'fornecerFita'], ['trazer-papel', 'trazerPapel'],
+     ['trazer-enfeite', 'trazerEnfeite'], ['trazer-cartao', 'trazerCartao']].forEach(([id, chave]) => {
+      $('#' + id).addEventListener('change', e => { estado[chave] = e.target.checked; atualizar(); });
     });
     ['nome', 'data'].forEach(id => {
       $('#' + id).addEventListener('input', () => marcarErro(id, false));
@@ -1361,6 +1441,9 @@ const CONFIG = {
     $('#valor-fita').textContent = r.fitaPossivel
       ? `− ${brlTela(r.fitaPossivel)} por unidade (material da fita)`
       : '';
+    $('#valor-papel').textContent = r.papelPossivel
+      ? `− ${brlTela(r.papelPossivel)} por unidade (papel de fora)`
+      : '';
 
     // rodapé
     if (r.valida) {
@@ -1386,8 +1469,11 @@ const CONFIG = {
     linha('Bem-casado (com embalagem simples)', brlTela(r.base), 'sub');
     if (r.acrEmb) linha(`Embalagem ${esc(r.emb.nome)}`, '+ ' + brlTela(r.acrEmb), 'sub');
     else linha(`Embalagem ${esc(r.emb.nome)}`, 'incluída', 'sub');
-    r.adics.forEach(a => linha(esc(a.nome), '+ ' + brlTela(centavos(a.preco)), 'sub'));
+    r.adics.forEach(a => linha(esc(a.nome) + (r.trazido(a) ? ' (você traz: só a colocação)' : ''), '+ ' + brlTela(r.precoAdic(a)), 'sub'));
+    if (r.colocEnf) linha('Colocação do terço, medalha ou pingente que você traz', '+ ' + brlTela(r.colocEnf), 'sub');
+    if (r.colocCart) linha('Colocação do cartão ou tag que você traz', '+ ' + brlTela(r.colocCart), 'sub');
     if (r.descontoFita) linha('Fita fornecida por você (material)', '− ' + brlTela(r.descontoFita), 'desconto');
+    if (r.descontoPapel) linha('Papel ou tecido fornecido por você (material)', '− ' + brlTela(r.descontoPapel), 'desconto');
     linha('Preço por unidade', brlTela(r.unitCheio), 'forte');
     if (r.valida) {
       if (r.pct) {
@@ -1430,12 +1516,20 @@ const CONFIG = {
     L.push(`*Embalagem:* ${r.emb.nome} ${r.acrEmb ? `(+ ${brl(r.acrEmb)}/un)` : '(incluída)'}`);
     if (r.adics.length) {
       L.push('*Adicionais:*');
-      r.adics.forEach(a => L.push(`• ${a.nome} (+ ${brl(centavos(a.preco))}/un)`));
+      r.adics.forEach(a => L.push(r.trazido(a)
+        ? `• ${a.nome}: vou trazer (colocação + ${brl(r.precoAdic(a))}/un)`
+        : `• ${a.nome} (+ ${brl(centavos(a.preco))}/un)`));
     } else {
       L.push('*Adicionais:* nenhum');
     }
-    if (estado.fornecerFita) {
-      L.push(`*Fita:* vou fornecer a fita (− ${brl(r.descontoFita)}/un do material)`);
+    const trago = [];
+    if (estado.fornecerFita) trago.push(`Fita (− ${brl(r.descontoFita)}/un do material)`);
+    if (estado.trazerPapel) trago.push(`Papel ou tecido (− ${brl(r.descontoPapel)}/un do material)`);
+    if (r.colocEnf) trago.push(`Terço, medalha ou pingente (colocação + ${brl(r.colocEnf)}/un)`);
+    if (r.colocCart) trago.push(`Cartão ou tag (colocação + ${brl(r.colocCart)}/un)`);
+    if (trago.length) {
+      L.push('*Vou trazer:*');
+      trago.forEach(t => L.push('• ' + t));
     }
     if (obs) { L.push(''); L.push('*Observações:*'); L.push(obs); }
     L.push('');
